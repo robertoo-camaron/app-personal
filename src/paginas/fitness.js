@@ -73,10 +73,46 @@ function pintarComidas() {
     </article>`;
   }).join('') || '<p class="nota">No planificas comidas. Puedes activarlas en Ajustes.</p>';
 }
+// ---------------------------------------------------------------- semana de comida
+const DIA3 = f => DIAS_LARGO[diaSemana(f)].slice(0, 3).replace(/^./, c => c.toUpperCase());
+function pintarSemanaComida() {
+  $('rangoSemComida').textContent = rangoSemana(lunes);
+  $('scMetaTxt').textContent = `Meta ${META.prot} g`;
+  const dias = sem.dias.map(d => ({ d, cs: comidasDelDia(sem, P, d.fecha) }));
+  const tot = x => x.cs.reduce((t, c) => t + c.prot, 0);
+  const maxEsc = Math.max(META.prot * 1.15, ...dias.map(tot)) || 1;
+  const pct = g => (g / maxEsc * 100).toFixed(2) + '%';
+  $('semanaComida').innerHTML = dias.map(({ d, cs }) => {
+    const f = d.fecha, total = tot({ cs }), pasado = f < hoy;
+    const nombres = ['desayuno', 'cena'].filter(t => P.comida.comidas.includes(t)).map(t => {
+      const c = cs.find(x => x.tipo === t);
+      if (!c) return '<span>–</span>';
+      const sobra = t === 'cena' && d.sobra && !c.otra;
+      return `<span class="${sobra ? 'sobra' : ''}">${sobra ? "Sobra: " : ""}${esc(c.nombre)}</span>`;
+    }).join('');
+    const detalle = cs.map(c => `${c.tipo === 'desayuno' ? 'Desayuno' : 'Cena'}: ${c.nombre}, ${num(c.prot)} g, ${num(c.kcal)} kcal${c.hecha ? ' (comido)' : ''}`).join('. ');
+    const barras = cs.map(c => `<i class="${c.hecha ? 'comido' : 'plan'}" style="width:${pct(c.prot)}"></i>`).join('');
+    const etiqueta = `${DIAS_LARGO[diaSemana(f)]} ${+f.slice(8)}. ${detalle || 'Sin comidas planificadas'}. Total ${num(total)} g de proteína.`;
+    return `<a class="sc-fila ${f === hoy ? 'hoy-f' : ''} ${pasado ? 'pasado' : ''}" href="menu.html" title="${esc(etiqueta)}" aria-label="${esc(etiqueta)}">
+      <div class="sc-dia"><b>${DIA3(f)}</b>${+f.slice(8)}</div>
+      <div><div class="sc-platos">${nombres}</div><div class="sc-barra">${barras}<em style="left:calc(${pct(META.prot)} - 1px)"></em></div></div>
+      <div class="sc-num ${total < META.prot * 0.9 ? 'corto' : ''}">${num(total)}<small>g</small></div>
+    </a>`;
+  }).join('') || '<p class="nota">Todavía no hay menú para esta semana.</p>';
+  const conComida = dias.filter(x => x.cs.length);
+  const prom = conComida.length ? conComida.reduce((t, x) => t + tot(x), 0) / conComida.length : 0;
+  const kcalProm = conComida.length ? conComida.reduce((t, x) => t + x.cs.reduce((a, c) => a + c.kcal, 0), 0) / conComida.length : 0;
+  const comidos = dias.reduce((t, x) => t + x.cs.filter(c => c.hecha).length, 0), totalCom = dias.reduce((t, x) => t + x.cs.length, 0);
+  const diasMeta = conComida.filter(x => tot(x) >= META.prot * 0.95).length;
+  $('scProm').innerHTML = `${num(prom)}<small>g</small>`;
+  $('scPromTxt').textContent = `proteína promedio al día, meta ${META.prot} g`;
+  $('scResumen').innerHTML = `<div><b>${diasMeta} de ${conComida.length}</b>días en la meta</div><div><b>${num(kcalProm)}</b>kcal al día</div><div><b>${comidos} de ${totalCom}</b>comidas hechas</div>`;
+}
+
 async function marcar(tipo, valor) {
   const dia = (sem.estado.comido[hoy] ??= {});
   if (valor) dia[tipo] = valor; else delete dia[tipo];
-  comidas = comidasDelDia(sem, P, hoy); pintarComidas(); pintarHoy();
+  comidas = comidasDelDia(sem, P, hoy); pintarComidas(); pintarHoy(); pintarSemanaComida();
   await intentar(() => guardarEstado(sem));
 }
 
@@ -211,5 +247,5 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && e.target.id === 'creatina') { e.preventDefault(); e.target.click(); } });
 
-pintarHoy(); pintarComidas();
+pintarHoy(); pintarComidas(); pintarSemanaComida();
 await Promise.allSettled([cargarCreatina(), cargarEjercicio(), cargarPeso()]).then(rs => rs.forEach(r => r.status === 'rejected' && console.error(r.reason)));

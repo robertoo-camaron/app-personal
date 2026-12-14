@@ -118,6 +118,41 @@
   .pesar { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
   .pesar .campo { flex: 1; }
 
+  .sc-cab { margin-top: 14px; }
+  .sc-cab b { font-size: 34px; font-weight: 300; letter-spacing: -0.04em; color: var(--fitness); font-variant-numeric: tabular-nums; line-height: 1; }
+  .sc-cab b small { font-size: 13px; color: var(--apagado); letter-spacing: 0; margin-left: 4px; }
+  .sc-datos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin-top: 14px; }
+  .sc-datos div { padding: 10px 0; font-size: 12px; color: var(--apagado); line-height: 1.35; }
+  .sc-datos div + div { border-left: 1px solid var(--linea); padding-left: 12px; }
+  .sc-datos b { display: block; font-size: 20px; font-weight: 300; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .sc-leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--apagado); margin: 14px 0 4px; }
+  .sc-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .sc-leyenda i { width: 12px; height: 12px; display: inline-block; }
+  .sc-leyenda .l-comido { background: var(--fitness); }
+  .sc-leyenda .l-plan { border: 1.5px solid var(--fitness); }
+  .sc-leyenda .l-meta { width: 2px; height: 14px; background: var(--texto); }
+  .sc-filas { border-top: 1px solid var(--linea); margin-top: 8px; }
+  .sc-fila { display: grid; grid-template-columns: 34px 1fr 40px; gap: 10px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--linea); color: var(--texto); text-decoration: none; }
+  .sc-fila.hoy-f { background: linear-gradient(90deg, rgba(142,163,176,.10), transparent 70%); box-shadow: inset 2px 0 0 var(--fitness); padding-left: 8px; margin-left: -8px; }
+  .sc-dia { font-size: 12px; color: var(--apagado); line-height: 1.25; }
+  .sc-dia b { display: block; font-size: 14px; font-weight: 500; color: var(--texto); }
+  .sc-fila.pasado .sc-dia b { color: var(--apagado); }
+  .sc-barra { position: relative; height: 10px; display: flex; gap: 2px; }
+  .sc-barra i { display: block; height: 100%; box-sizing: border-box; }
+  .sc-barra i.comido { background: var(--fitness); }
+  .sc-barra i.plan { border: 1.5px solid var(--fitness); background: rgba(142,163,176,.12); }
+  .sc-fila.pasado .sc-barra i.plan { border-style: dashed; opacity: .6; }
+  .sc-barra em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--texto); opacity: .75; }
+  .sc-platos { font-size: 13px; line-height: 1.35; margin-bottom: 7px; min-width: 0; }
+  .sc-platos span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sc-platos span + span { color: var(--apagado); }
+  .sc-platos .sobra { color: var(--fitness) !important; }
+  .sc-fila.pasado .sc-platos span { color: var(--apagado); }
+  .sc-fila > div { min-width: 0; }
+  .sc-num { text-align: right; font-size: 18px; font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .sc-num small { display: block; font-size: 11px; color: var(--apagado); }
+  .sc-num.corto { color: var(--apagado); }
+
   .enlaces { margin-top: 30px; border-top: 1px solid var(--linea); }
   .enlaces a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--linea); color: var(--texto); text-decoration: none; font-size: 15px; }
   .enlaces a span { color: var(--apagado); font-size: 13px; }
@@ -154,6 +189,17 @@
   <section class="seccion">
     <h2>Comidas de hoy <span>planificadas desde tu menú</span></h2>
     <div id="comidas"><p class="cargando">Cargando…</p></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Semana de comida <span id="rangoSemComida"></span></h2>
+    <div class="sc-cab"><b id="scProm">0<small>g</small></b><small class="pesajes" id="scPromTxt">proteína promedio al día</small></div>
+    <div class="sc-datos" id="scResumen"></div>
+    <div class="sc-leyenda" aria-hidden="true">
+      <span><i class="l-comido"></i>Comido</span><span><i class="l-plan"></i>Por comer</span><span><i class="l-meta"></i><span id="scMetaTxt">Meta</span></span>
+    </div>
+    <p class="nota" style="margin-top:4px">Arriba el desayuno, abajo la cena. La barra suma la proteína de los dos. Toca un día para ver el menú.</p>
+    <div class="sc-filas" id="semanaComida"></div>
   </section>
 
   <section class="seccion oculto" id="secCreatina">
