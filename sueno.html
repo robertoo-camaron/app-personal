@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Sueño, detalle</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; -webkit-font-smoothing: antialiased; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='420' viewBox='0 0 390 420'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 120 C 80 80, 160 170, 250 125 S 380 85, 420 130'/><path d='M-20 142 C 80 102, 160 192, 250 147 S 380 107, 420 152'/><path d='M-20 164 C 80 124, 160 214, 250 169 S 380 129, 420 174'/><path d='M-20 186 C 80 146, 160 236, 250 191 S 380 151, 420 196'/><path d='M-20 208 C 80 168, 160 258, 250 213 S 380 173, 420 218'/><path d='M-20 230 C 80 190, 160 280, 250 235 S 380 195, 420 240'/><path d='M-20 252 C 80 212, 160 302, 250 257 S 380 217, 420 262'/><path d='M-20 274 C 80 234, 160 324, 250 279 S 380 239, 420 284'/><path d='M-20 296 C 80 256, 160 346, 250 301 S 380 261, 420 306'/><path d='M-20 318 C 80 278, 160 368, 250 323 S 380 283, 420 328'/><path d='M-20 340 C 80 300, 160 390, 250 345 S 380 305, 420 350'/><path d='M-20 362 C 80 322, 160 412, 250 367 S 380 327, 420 372'/><path d='M-20 384 C 80 344, 160 434, 250 389 S 380 349, 420 394'/></g></svg>");
+    background-repeat: no-repeat; background-position: center bottom;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; }
+  .zona { font-size: 13px; color: var(--z); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--z); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; line-height: 1.15; }
+  .sub { font-size: 14px; color: var(--apagado); line-height: 1.45; }
+  .cifra { font-size: 56px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--z); font-variant-numeric: tabular-nums; }
+  .cifra small { font-size: 16px; color: var(--apagado); letter-spacing: 0; margin-left: 4px; }
+  .seccion { margin-top: 30px; }
+  .seccion > h2 { font-size: 13px; font-weight: 500; color: var(--apagado); display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--linea); }
+  .seccion > h2 span { font-weight: 400; }
+  .tarjeta { border: 1px solid var(--linea); padding: 16px; position: relative; background: rgba(26,25,23,.92); }
+  .tarjeta::before { content: ""; position: absolute; left: -1px; top: -1px; width: 24px; height: 3px; background: var(--z); }
+  .boton { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
+  .boton:hover { border-color: var(--apagado); }
+  .boton.lleno { background: var(--z); border-color: var(--z); color: var(--fondo); }
+  .fila-botones { display: flex; gap: 8px; margin-top: 14px; }
+  .fila-botones .boton { flex: 1; }
+  .nota { font-size: 12px; color: var(--apagado); margin-top: 12px; line-height: 1.5; }
+  .datos { display: flex; gap: 16px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .datos b { color: var(--texto); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--z); color: var(--texto); background: var(--sel); }
+  .campo { width: 100%; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 17px; padding: 8px 0; outline: none; font-variant-numeric: tabular-nums; }
+  .campo:focus { border-bottom-color: var(--z); }
+  .caja { width: 18px; height: 18px; border: 1.5px solid var(--apagado); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .ok .caja { background: var(--z); border-color: var(--z); }
+  .ok .caja::after { content: ""; width: 8px; height: 4px; border-left: 1.5px solid var(--fondo); border-bottom: 1.5px solid var(--fondo); transform: translateY(-1px) rotate(-45deg); }
+  .oculto { display: none !important; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--z); outline-offset: 2px; }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  @media (prefers-reduced-motion: no-preference) { .anima { transition: all .25s ease; } }
+
+  .pantalla { --z: var(--sueno); }
+  .principal { margin-top: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--linea); display: flex; justify-content: space-between; align-items: flex-end; }
+  .principal .cifra { font-size: 72px; }
+  .principal .cifra small { font-size: 18px; }
+  .principal .horas { text-align: right; font-size: 13px; color: var(--apagado); line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .principal .horas b { color: var(--texto); font-weight: 400; font-size: 17px; }
+  .comparar { font-size: 14px; margin-top: 12px; line-height: 1.45; color: var(--apagado); }
+  .comparar b { color: var(--texto); font-weight: 400; }
+
+  #semana { display: block; margin-top: 12px; }
+
+  .dos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .dos div { padding: 12px 0; }
+  .dos div + div { border-left: 1px solid var(--linea); padding-left: 14px; }
+  .dos small { font-size: 12px; color: var(--apagado); }
+  .dos p { font-size: 30px; font-weight: 300; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--sueno); }
+  .dos p span { font-size: 13px; color: var(--apagado); letter-spacing: 0; }
+  .dos em { font-style: normal; font-size: 12px; color: var(--apagado); display: block; margin-top: 4px; line-height: 1.4; }
+
+  .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .escala button { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 12px; padding: 10px 2px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .escala button i { display: block; width: 18px; background: var(--linea); }
+  .escala button[aria-pressed="true"] { border-color: var(--sueno); color: var(--texto); background: var(--sel); }
+  .escala button[aria-pressed="true"] i { background: var(--sueno); }
+
+  .cruce { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--linea); font-size: 15px; gap: 12px; }
+  .cruce small { display: block; font-size: 12px; color: var(--apagado); margin-top: 3px; line-height: 1.4; }
+  .cruce b { font-weight: 300; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .marca { width: 3px; align-self: stretch; flex-shrink: 0; }
+  .fuente { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); font-size: 13px; color: var(--apagado); gap: 10px; }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<main class="pantalla">
+  <div class="cabeza"><a class="volver" href="inicio.html" data-volver="inicio.html" aria-label="Volver al inicio">‹</a><span class="zona">Sueño</span></div>
+  <h1>Anoche</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="principal">
+    <div class="cifra" id="horasAnoche">–</div>
+    <div class="horas" id="horasTxt"></div>
+  </section>
+  <p class="comparar" id="comparar"></p>
+
+  <section class="seccion">
+    <h2>¿Cómo dormiste? <span>lo anotas tú en la mañana</span></h2>
+    <div class="escala" id="escala"></div>
+    <p class="nota" id="escalaTxt"></p>
+  </section>
+
+  <section class="seccion">
+    <h2>Tu semana <span>en cama y tu nota</span></h2>
+    <svg id="semana" width="342" height="196" viewBox="0 0 342 196" role="img" aria-label="Horario en cama y nota de los últimos 7 días" style="max-width:100%"></svg>
+    <div class="dos" id="dos"></div>
+    <p class="nota" id="notaSemana"></p>
+  </section>
+
+  <section class="seccion" id="secCruces">
+    <h2>Lo que se cruza con otras zonas</h2>
+    <div id="cruces"></div>
+  </section>
+
+  <div class="fuente"><span id="fuenteTxt"></span><a class="boton" id="actualizar" href="shortcuts://run-shortcut?name=Sue%C3%B1o%20app">Actualizar</a></div>
+  <div class="fila-botones"><button class="boton" id="aMano">Anotar a mano</button></div>
+  <div class="oculto" id="formMano">
+    <div class="dos" style="border:none">
+      <div><small>Me acosté</small><input class="campo" id="hAcoste" type="time" aria-label="Hora de acostarse"></div>
+      <div><small>Me levanté</small><input class="campo" id="hLevante" type="time" aria-label="Hora de levantarse"></div>
+    </div>
+    <div class="fila-botones"><button class="boton lleno" id="guardarMano">Guardar</button></div>
+  </div>
+  <p class="nota">Con el atajo "Sueño app" del iPhone, los datos llegan solos al detener la alarma (se instala desde Ajustes). Sin iPhone, anótalo a mano.</p>
+</main>
+<script type="module" src="/src/paginas/sueno.js"></script>
+</body>
+</html>

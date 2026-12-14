@@ -1,0 +1,29 @@
+/* Común a todas las pantallas del prototipo: en el teléfono la pantalla ocupa todo, respetando la muesca y la barra de inicio. */
+html { -webkit-text-size-adjust: 100%; background: #1a1917; }
+a, button, [role="checkbox"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (max-width: 520px) {
+  body { padding: 0 !important; display: block !important; background: #1a1917 !important; }
+  .pantalla {
+    width: 100% !important; max-width: none !important;
+    min-height: 100vh !important; min-height: 100dvh !important;
+    padding-top: max(28px, calc(env(safe-area-inset-top) + 14px)) !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 32px) !important;
+    padding-left: max(20px, env(safe-area-inset-left)) !important;
+    padding-right: max(20px, env(safe-area-inset-right)) !important;
+  }
+  /* Safari hace zoom al escribir si la letra es menor a 16 px */
+  input, select, textarea { font-size: max(16px, 1em) !important; }
+}
+/* Pantallas con más de un estado (recetario, menú): que el volver se vea igual en enlaces y botones */
+a.volver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.volver { cursor: pointer; }
+
+/* Mensajes cortos (guardado, sin conexión) */
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translate(-50%, 20px); opacity: 0;
+  background: #24231f; color: #e8e4dc; border: 1px solid #34322d; padding: 12px 16px; font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  max-width: calc(100% - 40px); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 50; }
+#toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.modo-local-aviso { display: none; }
+html.modo-local .modo-local-aviso { display: block; font-size: 12px; color: #7c786f; margin-top: 18px; }
+.cargando { color: #7c786f; font-size: 14px; padding: 20px 0; }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }

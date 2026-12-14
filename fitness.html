@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Fitness, detalle</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; -webkit-font-smoothing: antialiased; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='420' viewBox='0 0 390 420'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 120 C 80 80, 160 170, 250 125 S 380 85, 420 130'/><path d='M-20 142 C 80 102, 160 192, 250 147 S 380 107, 420 152'/><path d='M-20 164 C 80 124, 160 214, 250 169 S 380 129, 420 174'/><path d='M-20 186 C 80 146, 160 236, 250 191 S 380 151, 420 196'/><path d='M-20 208 C 80 168, 160 258, 250 213 S 380 173, 420 218'/><path d='M-20 230 C 80 190, 160 280, 250 235 S 380 195, 420 240'/><path d='M-20 252 C 80 212, 160 302, 250 257 S 380 217, 420 262'/><path d='M-20 274 C 80 234, 160 324, 250 279 S 380 239, 420 284'/><path d='M-20 296 C 80 256, 160 346, 250 301 S 380 261, 420 306'/><path d='M-20 318 C 80 278, 160 368, 250 323 S 380 283, 420 328'/><path d='M-20 340 C 80 300, 160 390, 250 345 S 380 305, 420 350'/><path d='M-20 362 C 80 322, 160 412, 250 367 S 380 327, 420 372'/><path d='M-20 384 C 80 344, 160 434, 250 389 S 380 349, 420 394'/></g></svg>");
+    background-repeat: no-repeat; background-position: center bottom;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; }
+  .zona { font-size: 13px; color: var(--z); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--z); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; line-height: 1.15; }
+  .sub { font-size: 14px; color: var(--apagado); line-height: 1.45; }
+  .cifra { font-size: 56px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--z); font-variant-numeric: tabular-nums; }
+  .cifra small { font-size: 16px; color: var(--apagado); letter-spacing: 0; margin-left: 4px; }
+  .seccion { margin-top: 30px; }
+  .seccion > h2 { font-size: 13px; font-weight: 500; color: var(--apagado); display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--linea); }
+  .seccion > h2 span { font-weight: 400; }
+  .tarjeta { border: 1px solid var(--linea); padding: 16px; position: relative; background: rgba(26,25,23,.92); }
+  .tarjeta::before { content: ""; position: absolute; left: -1px; top: -1px; width: 24px; height: 3px; background: var(--z); }
+  .boton { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
+  .boton:hover { border-color: var(--apagado); }
+  .boton.lleno { background: var(--z); border-color: var(--z); color: var(--fondo); }
+  .fila-botones { display: flex; gap: 8px; margin-top: 14px; }
+  .fila-botones .boton { flex: 1; }
+  .nota { font-size: 12px; color: var(--apagado); margin-top: 12px; line-height: 1.5; }
+  .datos { display: flex; gap: 16px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .datos b { color: var(--texto); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--z); color: var(--texto); background: var(--sel); }
+  .campo { width: 100%; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 17px; padding: 8px 0; outline: none; font-variant-numeric: tabular-nums; }
+  .campo:focus { border-bottom-color: var(--z); }
+  .caja { width: 18px; height: 18px; border: 1.5px solid var(--apagado); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .ok .caja { background: var(--z); border-color: var(--z); }
+  .ok .caja::after { content: ""; width: 8px; height: 4px; border-left: 1.5px solid var(--fondo); border-bottom: 1.5px solid var(--fondo); transform: translateY(-1px) rotate(-45deg); }
+  .oculto { display: none !important; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--z); outline-offset: 2px; }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  @media (prefers-reduced-motion: no-preference) { .anima { transition: all .25s ease; } }
+
+  .pantalla { --z: var(--fitness); }
+  .hoy { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: 24px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .hoy > div { padding: 16px 0; }
+  .hoy > div + div { border-left: 1px solid var(--linea); padding-left: 16px; }
+  .hoy small { font-size: 12px; color: var(--apagado); display: block; }
+  .medidor { position: relative; width: 150px; height: 130px; margin-top: 6px; }
+  .medidor svg { position: absolute; inset: 0; }
+  .medidor .centro { position: absolute; left: 0; right: 0; top: 46px; text-align: center; }
+  .medidor .centro b { font-size: 32px; font-weight: 300; letter-spacing: -0.04em; color: var(--fitness); font-variant-numeric: tabular-nums; display: block; line-height: 1; }
+  .medidor .centro span { font-size: 12px; color: var(--apagado); }
+  .bloques { display: grid; grid-template-columns: repeat(4, 18px); gap: 4px; margin: 12px 0 10px; }
+  .bloques i { width: 18px; height: 18px; border: 1px solid var(--linea); position: relative; overflow: hidden; }
+  .bloques i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--h, 0%); background: var(--fitness); }
+  .prote b { font-size: 26px; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .prote span { font-size: 12px; color: var(--apagado); }
+  .cierre { font-size: 13px; color: var(--apagado); margin-top: 10px; line-height: 1.45; }
+  .cierre b { color: var(--texto); font-weight: 400; }
+
+  .comida { margin-top: 12px; }
+  .comida .tipo { display: flex; justify-content: space-between; font-size: 13px; color: var(--apagado); }
+  .comida h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; margin: 8px 0 8px; line-height: 1.25; }
+  .comida.hecha h3 { color: var(--apagado); }
+  .estado { font-size: 12px; color: var(--fitness); border: 1px solid var(--linea); padding: 3px 7px; display: inline-block; margin-bottom: 10px; }
+  .otra { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linea); }
+  .otra label { font-size: 12px; color: var(--apagado); display: block; margin-top: 10px; }
+  .otra .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .creatina { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--linea); font-size: 15px; cursor: pointer; }
+  .creatina small { margin-left: auto; font-size: 12px; color: var(--apagado); }
+
+  .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+  .semana div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--apagado); }
+  .semana i { width: 26px; height: 26px; border: 1px solid var(--linea); display: block; }
+  .semana .hecho i { background: var(--fitness); border-color: var(--fitness); }
+  .semana .plan i { border: 1.5px solid var(--fitness); }
+  .semana .hoy-d { color: var(--texto); }
+  .resumen-ej { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+  .resumen-ej b { font-size: 34px; font-weight: 300; letter-spacing: -0.04em; color: var(--fitness); font-variant-numeric: tabular-nums; }
+  .resumen-ej span { font-size: 13px; color: var(--apagado); }
+  .sesiones { margin-top: 10px; }
+  .sesion { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--linea); font-size: 14px; }
+  .sesion span:last-child { color: var(--apagado); font-variant-numeric: tabular-nums; }
+  .anotar { margin-top: 12px; }
+  .pasos { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .pasos small { display: block; font-size: 12px; color: var(--apagado); margin-top: 3px; }
+  .pasos b { font-weight: 300; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .pesajes { display: block; font-size: 12px; color: var(--apagado); margin-top: 4px; }
+  .ritmo { font-size: 14px; line-height: 1.45; margin-top: 12px; }
+  .ritmo b { color: var(--fitness); font-weight: 400; }
+  .anotar label { font-size: 12px; color: var(--apagado); display: block; margin: 12px 0 6px; }
+
+  .peso-cab { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
+  .peso-cab b { font-size: 40px; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .peso-cab b small { font-size: 14px; color: var(--apagado); letter-spacing: 0; }
+  .peso-cab p { font-size: 13px; color: var(--fitness); text-align: right; line-height: 1.4; }
+  .peso-cab p span { color: var(--apagado); display: block; }
+  #grafPeso { display: block; margin-top: 10px; }
+  .pesar { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
+  .pesar .campo { flex: 1; }
+
+  .enlaces { margin-top: 30px; border-top: 1px solid var(--linea); }
+  .enlaces a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--linea); color: var(--texto); text-decoration: none; font-size: 15px; }
+  .enlaces a span { color: var(--apagado); font-size: 13px; }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<main class="pantalla">
+  <div class="cabeza"><a class="volver" href="inicio.html" data-volver="inicio.html" aria-label="Volver al inicio">‹</a><span class="zona">Fitness</span></div>
+  <h1>Tu día de comida</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="hoy">
+    <div>
+      <small>Calorías</small>
+      <div class="medidor">
+        <svg width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
+          <path id="arcoFondo" fill="none" stroke="#34322d" stroke-width="6"/>
+          <path id="arcoValor" class="anima" fill="none" stroke="#8ea3b0" stroke-width="6"/>
+        </svg>
+        <div class="centro"><b id="kcalQuedan">0</b><span>te quedan</span></div>
+      </div>
+      <small id="kcalComidas" style="margin-top:2px"></small>
+    </div>
+    <div class="prote">
+      <small>Proteína</small>
+      <div class="bloques" id="bloques" aria-hidden="true"></div>
+      <b id="protHoy">0</b> <span id="protMeta"></span>
+      <small style="margin-top:4px">Cada cuadro es 10 g</small>
+    </div>
+  </section>
+  <p class="cierre" id="cierre"></p>
+
+  <section class="seccion">
+    <h2>Comidas de hoy <span>planificadas desde tu menú</span></h2>
+    <div id="comidas"><p class="cargando">Cargando…</p></div>
+  </section>
+
+  <section class="seccion oculto" id="secCreatina">
+    <h2>Suplemento</h2>
+    <div class="creatina" id="creatina" role="checkbox" aria-checked="false" tabindex="0"><span class="caja"></span><span>Creatina, 5 g</span><small id="creatinaHora">Cuando puedas</small></div>
+    <p class="nota">Sin hora fija. También aparece en recordatorios y se marca en los dos lados.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Ejercicio <span id="rangoSem"></span></h2>
+    <div class="resumen-ej"><b id="sesionesN">0</b><span id="sesionesTxt">sesiones esta semana</span></div>
+    <div class="semana" id="semana"></div>
+    <p class="nota" style="margin-top:10px">Cada cuadro lleno es un día que entrenaste.</p>
+    <div class="sesiones" id="sesiones"></div>
+    <div class="pasos oculto" id="pasosBox"><span>Pasos de ayer<small>Llegaron con el atajo de la mañana</small></span><b id="pasos"></b></div>
+    <div class="fila-botones"><button class="boton" id="abrirAnotar">Anotar entrenamiento</button></div>
+    <p class="nota">El ejercicio no suma calorías a tu meta del día: la meta ya cuenta con una actividad normal.</p>
+    <div class="anotar oculto" id="anotar">
+      <label>Qué hiciste</label>
+      <div class="chips" id="tiposEj"></div>
+      <label for="minEj">Minutos</label>
+      <input class="campo" id="minEj" inputmode="numeric" placeholder="45">
+      <label for="notaEj">Nota, si quieres</label>
+      <input class="campo" id="notaEj" placeholder="Pecho y espalda">
+      <div class="fila-botones"><button class="boton lleno" id="guardarEj">Guardar</button><button class="boton" id="cancelarEj">Cancelar</button></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Peso <span>promedio de cada semana</span></h2>
+    <div class="peso-cab">
+      <div><b id="pesoActual">–</b><small class="pesajes" id="pesajes"></small></div>
+      <p id="pesoCambio"></p>
+    </div>
+    <svg id="grafPeso" width="342" height="150" viewBox="0 0 342 150" role="img" aria-label="Peso de las últimas semanas" style="max-width:100%"></svg>
+    <div class="pesar">
+      <input class="campo" id="nuevoPeso" inputmode="decimal" placeholder="Peso de hoy, en ayunas" aria-label="Peso de hoy en kilos">
+      <button class="boton" id="guardarPeso">Anotar</button>
+    </div>
+    <p class="ritmo" id="ritmoPeso"></p>
+    <div class="fila-botones oculto" id="ajusteBox"><button class="boton lleno" id="aplicarAjuste"></button></div>
+    <p class="nota">Pésate en ayunas, después del baño. El peso de un día sube y baja 1 a 2 kg por agua y sal, por eso se mira el promedio. Nada cambia sin que lo confirmes.</p>
+  </section>
+
+  <nav class="enlaces">
+    <a href="menu.html">Menú de la semana <span>7 días</span></a>
+    <a href="menu.html#lista">Lista de compras <span id="totalLista"></span></a>
+    <a href="recetario.html">Recetario <span id="nRecetas"></span></a>
+  </nav>
+</main>
+<script type="module" src="/src/paginas/fitness.js"></script>
+</body>
+</html>

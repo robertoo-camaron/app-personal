@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Recetario</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='780' viewBox='0 0 390 780'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 520 C 80 480, 160 570, 250 525 S 380 485, 420 530'/><path d='M-20 542 C 80 502, 160 592, 250 547 S 380 507, 420 552'/><path d='M-20 564 C 80 524, 160 614, 250 569 S 380 529, 420 574'/><path d='M-20 586 C 80 546, 160 636, 250 591 S 380 551, 420 596'/><path d='M-20 608 C 80 568, 160 658, 250 613 S 380 573, 420 618'/><path d='M-20 630 C 80 590, 160 680, 250 635 S 380 595, 420 640'/><path d='M-20 652 C 80 612, 160 702, 250 657 S 380 617, 420 662'/><path d='M-20 674 C 80 634, 160 724, 250 679 S 380 639, 420 684'/></g></svg>");
+    background-repeat: no-repeat; background-position: bottom;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; cursor: pointer; }
+  .zona { font-size: 13px; color: var(--fitness); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--fitness); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; line-height: 1.15; }
+  .sub { font-size: 14px; color: var(--apagado); line-height: 1.4; }
+
+  .buscar { width: 100%; margin-top: 20px; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 15px; padding: 11px 12px; }
+  .buscar::placeholder { color: var(--apagado); }
+  .buscar:focus { outline: none; border-color: var(--fitness); }
+
+  .pestanas { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; border: 1px solid var(--linea); }
+  .pestana { background: none; border: none; color: var(--apagado); font: inherit; font-size: 14px; padding: 11px; cursor: pointer; }
+  .pestana + .pestana { border-left: 1px solid var(--linea); }
+  .pestana[aria-selected="true"] { background: var(--sel); color: var(--texto); box-shadow: inset 0 -2px 0 var(--fitness); }
+
+  .filtros { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtro { flex-shrink: 0; background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .filtro[aria-pressed="true"] { color: var(--texto); border-color: var(--fitness); background: var(--sel); }
+
+  .cuenta { font-size: 12px; color: var(--apagado); margin-top: 14px; }
+  .lista { margin-top: 6px; border-top: 1px solid var(--linea); }
+  .fila { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--linea); color: inherit; font: inherit; padding: 14px 0; cursor: pointer; }
+  .fila:hover h3 { color: var(--fitness); }
+  .fila h3 { font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .fila .meta { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .fila .meta b { color: var(--texto); font-weight: 400; }
+  .fila .marca { color: var(--fitness); }
+  .fila .marca.no { color: var(--recordatorios); }
+  .fila.fuera h3 { color: var(--apagado); }
+  .separador { font-size: 13px; color: var(--apagado); padding: 22px 0 8px; border-bottom: 1px solid var(--linea); }
+  .vacio { padding: 24px 0; color: var(--apagado); font-size: 14px; }
+
+  /* detalle */
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .etiqueta { font-size: 12px; color: var(--fitness); border: 1px solid var(--linea); padding: 3px 7px; }
+  .etiqueta.gris { color: var(--apagado); }
+  .totales { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 20px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .totales div { padding: 12px 0; }
+  .totales div + div { padding-left: 12px; border-left: 1px solid var(--linea); }
+  .totales small { font-size: 12px; color: var(--apagado); }
+  .totales p { font-size: 22px; font-weight: 300; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .totales p span { font-size: 12px; color: var(--apagado); letter-spacing: 0; }
+  .porciones { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; font-size: 14px; }
+  .porciones .ctrl { display: flex; align-items: center; border: 1px solid var(--linea); }
+  .porciones button { background: none; border: none; color: var(--texto); font: inherit; font-size: 18px; width: 38px; height: 34px; cursor: pointer; }
+  .porciones output { width: 34px; text-align: center; font-variant-numeric: tabular-nums; border-left: 1px solid var(--linea); border-right: 1px solid var(--linea); line-height: 34px; }
+  .costo-total { font-size: 12px; color: var(--apagado); margin-top: 6px; }
+  h2 { font-size: 13px; font-weight: 500; color: var(--apagado); margin: 24px 0 6px; }
+  .ing { list-style: none; }
+  .ing li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 14px; align-items: baseline; }
+  .ing .n { flex: 1; }
+  .ing .m { display: block; font-size: 12px; color: var(--apagado); margin-top: 2px; }
+  .ing .g { font-variant-numeric: tabular-nums; color: var(--texto); white-space: nowrap; }
+  .ing .c { font-size: 12px; color: var(--apagado); width: 34px; text-align: right; }
+  .pasos { list-style: none; counter-reset: p; }
+  .pasos li { counter-increment: p; display: grid; grid-template-columns: 26px 1fr; padding: 8px 0; font-size: 15px; line-height: 1.5; }
+  .pasos li::before { content: counter(p); color: var(--fitness); font-variant-numeric: tabular-nums; }
+  .nota { font-size: 14px; line-height: 1.5; color: var(--texto); padding: 10px 0; border-top: 1px solid var(--linea); }
+  .nota.apagada { color: var(--apagado); font-size: 13px; }
+  .acciones { display: flex; gap: 8px; margin-top: 22px; }
+  .acciones button { flex: 1; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 10px; cursor: pointer; }
+  .acciones button[aria-pressed="true"].si { border-color: var(--fitness); color: var(--fitness); }
+  .acciones button[aria-pressed="true"].no { border-color: var(--recordatorios); color: var(--recordatorios); }
+  .oculto { display: none; }
+  button:focus-visible { outline: 1px solid var(--fitness); outline-offset: 2px; }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<main class="pantalla">
+  <section id="vista-lista">
+    <div class="cabeza"><a class="volver" href="fitness.html" data-volver="fitness.html" aria-label="Volver">‹</a><span class="zona">Fitness</span></div>
+    <h1>Recetario</h1>
+    <p class="sub" id="resumen"></p>
+    <input class="buscar" id="buscar" type="search" placeholder="Buscar por plato o ingrediente" aria-label="Buscar receta">
+    <div class="pestanas" role="tablist">
+      <button class="pestana" role="tab" aria-selected="false" data-comida="desayuno">Desayunos</button>
+      <button class="pestana" role="tab" aria-selected="true" data-comida="cena">Cenas</button>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <p class="cuenta" id="cuenta"></p>
+    <div class="lista" id="lista"><p class="cargando">Cargando…</p></div>
+  </section>
+  <section id="vista-detalle" class="oculto"></section>
+</main>
+<script type="module" src="/src/paginas/recetario.js"></script>
+</body>
+</html>

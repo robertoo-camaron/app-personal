@@ -1,0 +1,30 @@
+{
+  "name": "app-personal",
+  "version": "1.0.0",
+  "description": "App personal: comida, finanzas, recordatorios y sueño (PWA + Supabase)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sincronizar": "node herramientas/sincronizar.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertoo-camaron/app-personal.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/robertoo-camaron/app-personal/issues"
+  },
+  "homepage": "https://github.com/robertoo-camaron/app-personal#readme",
+  "devDependencies": {
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Entrar</title>
+<style>
+  :root {
+    --fondo: #1a1917;
+    --texto: #e8e4dc;
+    --apagado: #7c786f;
+    --linea: #34322d;
+    --sel: #24231f;
+    --fitness: #8ea3b0;
+    --recordatorios: #b9563c;
+    --finanzas: #9aae95;
+    --sueno: #d9d2c3;
+    --zona: var(--fitness);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body {
+    background: #0e0d0c;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+  }
+  .pantalla {
+    width: 390px;
+    max-width: 100%;
+    min-height: 780px;
+    background-color: var(--fondo);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='780' viewBox='0 0 390 780'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 470 C 80 430, 160 520, 250 475 S 380 435, 420 480'/><path d='M-20 492 C 80 452, 160 542, 250 497 S 380 457, 420 502'/><path d='M-20 514 C 80 474, 160 564, 250 519 S 380 479, 420 524'/><path d='M-20 536 C 80 496, 160 586, 250 541 S 380 501, 420 546'/><path d='M-20 558 C 80 518, 160 608, 250 563 S 380 523, 420 568'/><path d='M-20 580 C 80 540, 160 630, 250 585 S 380 545, 420 590'/><path d='M-20 602 C 80 562, 160 652, 250 607 S 380 567, 420 612'/><path d='M-20 624 C 80 584, 160 674, 250 629 S 380 589, 420 634'/><path d='M-20 646 C 80 606, 160 696, 250 651 S 380 611, 420 656'/><path d='M-20 668 C 80 628, 160 718, 250 673 S 380 633, 420 678'/><path d='M-20 690 C 80 650, 160 740, 250 695 S 380 655, 420 700'/><path d='M-20 712 C 80 672, 160 762, 250 717 S 380 677, 420 722'/><path d='M-20 734 C 80 694, 160 784, 250 739 S 380 699, 420 744'/><path d='M-20 756 C 80 716, 160 806, 250 761 S 380 721, 420 766'/><path d='M-20 778 C 80 738, 160 828, 250 783 S 380 743, 420 788'/></g></svg>");
+    background-repeat: no-repeat;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .barra-sup { display: flex; align-items: center; gap: 14px; }
+  .volver { background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  .volver:disabled { opacity: 0.3; cursor: default; }
+  .progreso { flex: 1; height: 2px; background: var(--linea); position: relative; }
+  .progreso div { position: absolute; left: 0; top: -1px; height: 4px; background: var(--zona); transition: width .25s; }
+  .contador { font-size: 12px; color: var(--apagado); font-variant-numeric: tabular-nums; }
+
+  .zona-nombre { margin-top: 30px; font-size: 13px; color: var(--zona); display: flex; gap: 8px; align-items: center; }
+  .zona-nombre::before { content: ""; width: 16px; height: 2px; background: var(--zona); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; line-height: 1.15; margin: 10px 0 8px; }
+  .ayuda { font-size: 14px; color: var(--apagado); line-height: 1.45; margin-bottom: 22px; }
+  .etiqueta-req { font-size: 12px; color: var(--apagado); }
+  .etiqueta-req b { color: var(--zona); font-weight: 500; }
+  .cuerpo { flex: 1; }
+
+  .campo { border-bottom: 1px solid var(--linea); padding: 12px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .campo label { font-size: 15px; color: var(--apagado); }
+  .campo input { background: none; border: none; color: var(--texto); font: inherit; font-size: 22px; font-weight: 300; text-align: right; width: 120px; font-variant-numeric: tabular-nums; outline: none; }
+  .campo input::placeholder { color: #4a463f; }
+  .campo input:focus { border-bottom: 1px solid var(--zona); }
+  .campo .unidad { font-size: 13px; color: var(--apagado); }
+  .nota-campo { font-size: 12px; color: var(--apagado); margin-top: 10px; line-height: 1.4; }
+
+  .grilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lista { display: flex; flex-direction: column; gap: 8px; }
+  .op { background: transparent; border: 1px solid var(--linea); color: var(--texto); padding: 14px; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .op span { font-size: 15px; }
+  .op small { font-size: 12px; color: var(--apagado); }
+  .op[aria-pressed="true"] { border-color: var(--zona); background: var(--sel); }
+  .op[aria-pressed="true"]::after { content: ""; position: absolute; right: 10px; top: 10px; width: 10px; height: 10px; background: var(--zona); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: none; border: 1px solid var(--linea); color: var(--texto); padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--zona); color: var(--zona); background: var(--sel); text-decoration: line-through; }
+  .chip.positivo[aria-pressed="true"] { text-decoration: none; }
+  .buscar { width: 100%; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 15px; padding: 12px; margin-bottom: 14px; outline: none; }
+  .buscar:focus { border-color: var(--zona); }
+  .sub-titulo { font-size: 13px; color: var(--apagado); margin: 20px 0 10px; }
+
+  .persona { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .persona p { font-size: 16px; }
+  .persona small { display: block; font-size: 12px; color: var(--apagado); margin-top: 2px; }
+  .paso-num { display: flex; align-items: center; gap: 16px; }
+  .paso-num button { width: 34px; height: 34px; border: 1px solid var(--linea); background: none; color: var(--texto); font-size: 18px; cursor: pointer; }
+  .paso-num output { font-size: 24px; font-weight: 300; min-width: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dia { aspect-ratio: 1/1; border: 1px solid var(--linea); background: none; color: var(--apagado); font: inherit; cursor: pointer; }
+  .dia[aria-pressed="true"] { border-color: var(--zona); color: var(--fondo); background: var(--zona); }
+  .interruptor { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .interruptor p { font-size: 15px; }
+  .interruptor small { display: block; font-size: 12px; color: var(--apagado); margin-top: 2px; }
+  .switch { width: 44px; height: 24px; border: 1px solid var(--apagado); background: none; position: relative; cursor: pointer; flex-shrink: 0; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--apagado); transition: left .15s; }
+  .switch[aria-pressed="true"] { border-color: var(--zona); }
+  .switch[aria-pressed="true"]::after { left: 23px; background: var(--zona); }
+
+  .monto { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 6px; }
+  .monto span { font-size: 40px; font-weight: 300; color: var(--apagado); }
+  .monto input { background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 48px; font-weight: 300; letter-spacing: -0.04em; width: 100%; font-variant-numeric: tabular-nums; outline: none; }
+  .monto input:focus { border-bottom-color: var(--zona); }
+  .por-semana { font-size: 13px; color: var(--apagado); }
+  input[type=range] { width: 100%; accent-color: var(--zona); margin: 16px 0 4px; }
+  .rango { display: flex; justify-content: space-between; font-size: 12px; color: var(--apagado); }
+  .lectura { margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); font-size: 15px; line-height: 1.45; }
+  .lectura b { color: var(--zona); font-weight: 500; }
+
+  .tus-habitos { margin-bottom: 18px; }
+  .tus-habitos .vacio { font-size: 14px; color: var(--apagado); padding: 14px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .hab-elegido { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  .hab-elegido:first-child { border-top: 1px solid var(--linea); }
+  .hab-elegido p { font-size: 15px; }
+  .hab-elegido small { display: block; font-size: 12px; color: var(--zona); margin-top: 3px; }
+  .quitar { background: none; border: none; color: var(--apagado); font: inherit; font-size: 13px; cursor: pointer; padding: 4px; }
+  .quitar:hover { color: var(--texto); }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 7px 11px; cursor: pointer; white-space: nowrap; }
+  .tab[aria-selected="true"] { color: var(--texto); border-color: var(--texto); }
+  .catalogo { border-top: 1px solid var(--linea); }
+  .hab-fila { border-bottom: 1px solid var(--linea); }
+  .hab-boton { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none; color: var(--texto); font: inherit; font-size: 15px; padding: 13px 0; cursor: pointer; text-align: left; }
+  .hab-boton .mas { color: var(--apagado); font-size: 18px; }
+  .hab-boton.agregado { color: var(--apagado); }
+  .hab-boton.agregado .mas { color: var(--zona); font-size: 13px; }
+  .frecuencias { padding: 4px 0 16px; }
+  .frecuencias p { font-size: 13px; color: var(--apagado); margin-bottom: 10px; }
+  .frecuencias .dias { margin-top: 12px; }
+  .confirmar { margin-top: 12px; background: none; border: 1px solid var(--zona); color: var(--zona); font: inherit; font-size: 14px; padding: 9px 14px; cursor: pointer; }
+  .cada-n { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; color: var(--apagado); }
+  .cada-n input { width: 56px; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 15px; padding: 6px; text-align: center; }
+  .agregar-propio { margin-top: 12px; background: none; border: 1px dashed var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 12px; width: 100%; text-align: left; cursor: pointer; }
+
+  .aviso { display: none; margin-top: 18px; padding: 12px 14px; border-left: 2px solid var(--recordatorios); background: var(--sel); font-size: 13px; line-height: 1.45; }
+  .aviso.visible { display: block; }
+
+  .saltar { margin-top: 18px; font-size: 12px; text-align: center; }
+  .saltar a { color: var(--apagado); text-decoration: none; border-bottom: 1px solid var(--linea); }
+  .pie { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .boton { width: 100%; padding: 16px; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: var(--texto); color: var(--fondo); border: 1px solid var(--texto); }
+  .omitir { background: none; border: none; color: var(--apagado); font: inherit; font-size: 14px; cursor: pointer; padding: 6px; }
+  .omitir:hover, .volver:hover:not(:disabled) { color: var(--texto); }
+
+  .carga { display: flex; flex-direction: column; margin-top: 10px; }
+  .carga div { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 15px; color: var(--apagado); }
+  .carga i { width: 12px; height: 12px; border: 1px solid var(--apagado); flex-shrink: 0; }
+  .carga .listo { color: var(--texto); }
+  .carga .listo i { background: var(--zona); border-color: var(--zona); }
+  .resumen-final { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .resumen-final div { border: 1px solid var(--linea); padding: 14px; position: relative; }
+  .resumen-final div::before { content: ""; position: absolute; left: -1px; top: -1px; width: 22px; height: 3px; background: var(--c); }
+  .resumen-final small { font-size: 12px; color: var(--apagado); }
+  .resumen-final p { font-size: 26px; font-weight: 300; letter-spacing: -0.03em; color: var(--c); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+  .gasto { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .gasto:first-child { border-top: 1px solid var(--linea); }
+  .gasto p { flex: 1; font-size: 15px; }
+  .gasto .pesos { color: var(--apagado); font-size: 15px; }
+  .gasto input { width: 92px; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 17px; text-align: right; font-variant-numeric: tabular-nums; outline: none; padding: 4px 0; }
+  .gasto input:focus { border-bottom-color: var(--zona); }
+  .otro-gasto { display: flex; gap: 8px; margin-top: 12px; }
+  .otro-gasto input { flex: 1; margin: 0; }
+  .otro-gasto button { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 0 14px; cursor: pointer; }
+  .desglose { margin-top: 8px; border-top: 1px solid var(--linea); }
+  .fila-d { padding: 12px 0 10px; border-bottom: 1px solid var(--linea); }
+  .fila-d .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; }
+  .fila-d .top span:last-child { font-variant-numeric: tabular-nums; }
+  .fila-d small { font-size: 12px; color: var(--apagado); }
+  .fila-d .riel { height: 2px; background: var(--linea); margin-top: 8px; }
+  .fila-d .riel div { height: 100%; background: var(--c); }
+  .fila-d.total .top { font-size: 17px; font-weight: 500; }
+  .fila-d.libre .top span:last-child { color: var(--finanzas); font-size: 22px; font-weight: 300; }
+  .fila-d.falta .top span:last-child { color: var(--recordatorios); font-size: 22px; font-weight: 300; }
+  .oculto { display: none !important; }
+  button:focus-visible, input:focus-visible { outline: 1px solid var(--zona); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+<style>
+  .correo { width: 100%; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 20px; padding: 12px 0; outline: none; }
+  .correo:focus { border-bottom-color: var(--zona); }
+  .codigo { font-size: 34px; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; text-align: center; }
+  .boton:disabled { opacity: .5; cursor: default; }
+  .marca { font-size: 13px; color: var(--apagado); display: flex; gap: 8px; align-items: center; margin-top: 30px; }
+  .marca::before { content: ""; width: 16px; height: 2px; background: var(--zona); }
+</style>
+</head>
+<body>
+<main class="pantalla">
+  <p class="marca">App personal</p>
+  <section id="paso-correo">
+    <h1>Entrar</h1>
+    <p class="ayuda">Escribe tu correo. Te mandamos un código de 6 dígitos; lo escribes aquí y quedas dentro por meses. Sin contraseñas.</p>
+    <label class="sub-titulo" for="correo" style="display:block">Tu correo</label>
+    <input class="correo" id="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="nombre@correo.cl">
+    <div class="pie"><button class="boton" id="enviar">Mandarme el código</button></div>
+  </section>
+  <section id="paso-codigo" class="oculto">
+    <h1>Revisa tu correo</h1>
+    <p class="ayuda" id="ayudaCodigo"></p>
+    <input class="correo codigo" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······" aria-label="Código del correo">
+    <div class="pie">
+      <button class="boton" id="verificar">Entrar</button>
+      <button class="omitir" id="otroCorreo">Usar otro correo o pedir otro código</button>
+    </div>
+    <p class="nota-campo">Si no llega en un minuto, revisa la carpeta de spam o promociones. El código vence en una hora.</p>
+  </section>
+  <div class="aviso" id="aviso"></div>
+</main>
+<script type="module" src="/src/paginas/entrar.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Menú semanal</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 32px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='780' viewBox='0 0 390 780'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 520 C 80 480, 160 570, 250 525 S 380 485, 420 530'/><path d='M-20 542 C 80 502, 160 592, 250 547 S 380 507, 420 552'/><path d='M-20 564 C 80 524, 160 614, 250 569 S 380 529, 420 574'/><path d='M-20 586 C 80 546, 160 636, 250 591 S 380 551, 420 596'/><path d='M-20 608 C 80 568, 160 658, 250 613 S 380 573, 420 618'/><path d='M-20 630 C 80 590, 160 680, 250 635 S 380 595, 420 640'/><path d='M-20 652 C 80 612, 160 702, 250 657 S 380 617, 420 662'/><path d='M-20 674 C 80 634, 160 724, 250 679 S 380 639, 420 684'/></g></svg>");
+    background-repeat: no-repeat;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; }
+  .zona { font-size: 13px; color: var(--fitness); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--fitness); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; }
+  .sub { font-size: 14px; color: var(--apagado); }
+
+  .pestanas { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; border: 1px solid var(--linea); }
+  .pestana { background: none; border: none; color: var(--apagado); font: inherit; font-size: 14px; padding: 11px; cursor: pointer; }
+  .pestana + .pestana { border-left: 1px solid var(--linea); }
+  .pestana[aria-selected="true"] { background: var(--sel); color: var(--texto); box-shadow: inset 0 -2px 0 var(--fitness); }
+
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 20px; }
+  .dia { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; padding: 8px 0 7px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .dia b { font-size: 15px; font-weight: 400; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .dia small { font-size: 11px; }
+  .dia i { width: 5px; height: 5px; background: transparent; }
+  .dia.cocina i { background: var(--fitness); }
+  .dia[aria-selected="true"] { border-color: var(--fitness); background: var(--sel); }
+  .leyenda { font-size: 12px; color: var(--apagado); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+  .leyenda i { width: 5px; height: 5px; background: var(--fitness); display: inline-block; }
+
+  .totales { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 22px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .totales div { padding: 12px 0; }
+  .totales div + div { padding-left: 12px; border-left: 1px solid var(--linea); }
+  .totales small { font-size: 12px; color: var(--apagado); }
+  .totales p { font-size: 22px; font-weight: 300; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .totales p span { font-size: 12px; color: var(--apagado); letter-spacing: 0; }
+
+  .comida { margin-top: 20px; border: 1px solid var(--linea); padding: 16px; position: relative; background: rgba(26,25,23,.92); }
+  .comida::before { content: ""; position: absolute; left: -1px; top: -1px; width: 24px; height: 3px; background: var(--fitness); }
+  .comida .tipo { display: flex; justify-content: space-between; font-size: 13px; color: var(--apagado); }
+  .comida h2 { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 8px 0 6px; line-height: 1.25; }
+  .etiqueta { display: inline-block; font-size: 12px; color: var(--fitness); border: 1px solid var(--linea); padding: 3px 7px; margin-bottom: 10px; }
+  .datos { display: flex; gap: 16px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .datos b { color: var(--texto); font-weight: 400; }
+  .acciones { display: flex; gap: 8px; margin-top: 14px; }
+  .acciones a { flex: 1; display: block; text-align: center; text-decoration: none; border: 1px solid var(--linea); color: var(--texto); font-size: 14px; padding: 9px; }
+  .acciones button { flex: 1; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 9px; cursor: pointer; }
+  .acciones button:hover { border-color: var(--apagado); }
+  .receta { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linea); font-size: 14px; line-height: 1.55; color: var(--texto); }
+  .receta.abierta { display: block; }
+  .receta ul { list-style: none; color: var(--apagado); margin-bottom: 10px; }
+  .receta li { display: flex; justify-content: space-between; padding: 3px 0; }
+  .receta ol { padding-left: 18px; }
+
+  .lista-compras { margin-top: 20px; }
+  .resumen-compra { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .resumen-compra div { padding: 12px 0; }
+  .resumen-compra div + div { padding-left: 14px; border-left: 1px solid var(--linea); }
+  .resumen-compra small { font-size: 12px; color: var(--apagado); }
+  .resumen-compra p { font-size: 26px; font-weight: 300; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .resumen-compra .ahorro-feria { font-size: 12px; color: var(--finanzas); margin-top: 4px; }
+  .grupo { margin-top: 22px; }
+  .grupo h3 { font-size: 13px; font-weight: 500; color: var(--apagado); display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea); font-size: 15px; cursor: pointer; }
+  .item .caja { width: 16px; height: 16px; border: 1.5px solid var(--apagado); flex-shrink: 0; }
+  .item.ok .caja { background: var(--fitness); border-color: var(--fitness); }
+  .item.ok .nom { color: var(--apagado); text-decoration: line-through; }
+  .item .cant { font-size: 13px; color: var(--apagado); }
+  .item .precio { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .item .fecha { display: block; font-size: 11px; color: var(--apagado); }
+  .nota { font-size: 12px; color: var(--apagado); margin-top: 14px; line-height: 1.45; }
+  .oculto { display: none; }
+  .enlace { color: var(--fitness); text-decoration: none; border-bottom: 1px solid var(--linea); }
+  .dia.hoy small { color: var(--fitness); }
+  button:focus-visible { outline: 1px solid var(--fitness); outline-offset: 2px; }
+
+  .presupuesto { margin-top: 20px; border: 1px solid var(--linea); padding: 14px 16px; }
+  .presupuesto .fila { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--apagado); }
+  .presupuesto .fila b { font-size: 22px; font-weight: 300; color: var(--texto); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .barra { height: 4px; background: var(--linea); margin: 12px 0 8px; position: relative; }
+  .barra i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--finanzas); }
+  .barra i.pasado { background: var(--recordatorios); }
+  .presupuesto p { font-size: 12px; color: var(--apagado); line-height: 1.45; }
+  .probar { display: flex; gap: 6px; margin-top: 12px; align-items: center; font-size: 12px; color: var(--apagado); flex-wrap: wrap; }
+  .probar button { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 12px; padding: 5px 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .probar button[aria-pressed="true"] { color: var(--texto); border-color: var(--finanzas); }
+  .alerta { margin-top: 14px; border: 1px solid var(--recordatorios); padding: 14px 16px; }
+  .alerta h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .alerta > p { font-size: 13px; color: var(--apagado); line-height: 1.45; }
+  .salida { display: block; width: 100%; text-align: left; background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; line-height: 1.4; padding: 10px 12px; margin-top: 8px; cursor: pointer; }
+  .salida:hover { border-color: var(--apagado); }
+  .salida small { display: block; color: var(--apagado); font-size: 12px; margin-top: 2px; }
+  .aviso { font-size: 12px; color: var(--sueno); margin-top: 10px; line-height: 1.45; }
+
+  .opciones { margin-top: 10px; border-top: 1px solid var(--linea); }
+  .opciones button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 10px 0; cursor: pointer; }
+  .opciones button small { color: var(--apagado); white-space: nowrap; }
+  .item .precio button { background: none; border: none; border-bottom: 1px dotted var(--apagado); color: inherit; font: inherit; cursor: pointer; padding: 0; }
+  .corregir { display: flex; gap: 8px; align-items: center; padding: 8px 0 12px 28px; border-bottom: 1px solid var(--linea); font-size: 13px; color: var(--apagado); }
+  .corregir input { width: 90px; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 16px; outline: none; }
+  .corregir button, .boton-lista { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .boton-lista { width: 100%; padding: 12px; font-size: 15px; margin-top: 16px; }
+  .boton-lista.lleno { background: var(--fitness); border-color: var(--fitness); color: var(--fondo); }
+  .salida[aria-pressed="true"] { border-color: var(--fitness); }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<main class="pantalla">
+  <div class="cabeza"><a class="volver" href="fitness.html" data-volver="fitness.html" aria-label="Volver a fitness">‹</a><span class="zona">Fitness</span></div>
+  <h1>Tu semana de comida</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="presupuesto" id="presupuesto"><p class="cargando">Armando tu semana…</p></section>
+  <div id="alerta"></div>
+
+  <div class="pestanas" role="tablist">
+    <button class="pestana" role="tab" aria-selected="true" data-p="menu">Menú</button>
+    <button class="pestana" role="tab" aria-selected="false" data-p="lista">Lista de compras</button>
+  </div>
+
+  <section id="vista-menu">
+    <div class="dias" id="dias"></div>
+    <p class="leyenda"><i></i> Días que cocinas. Los demás comes lo preparado.</p>
+    <div class="totales" id="totales"></div>
+    <div id="comidas"></div>
+    <p class="nota"><a class="enlace" href="recetario.html">Ver el recetario completo</a>. "Cambiar" te muestra otros platos de temporada con lo que cuestan.</p>
+    <button class="boton-lista" id="rehacer">Rehacer el menú de esta semana</button>
+    <p class="nota">Rehacer vuelve a elegir con tus precios y gustos de hoy. Lo que ya marcaste como comido se mantiene.</p>
+  </section>
+
+  <section id="vista-lista" class="oculto lista-compras"></section>
+</main>
+<script type="module" src="/src/paginas/menu.js"></script>
+</body>
+</html>

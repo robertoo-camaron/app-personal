@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>App personal</title>
+<style>
+  :root {
+    --fondo: #1a1917;
+    --texto: #e8e4dc;
+    --apagado: #7c786f;
+    --linea: #34322d;
+    --fitness: #8ea3b0;
+    --recordatorios: #b9563c;
+    --finanzas: #9aae95;
+    --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body {
+    background: #0e0d0c;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+  }
+  .pantalla {
+    width: 390px;
+    min-height: 780px;
+    background-color: var(--fondo);
+    /* Marca de agua: líneas diagonales muy tenues y una forma grande al fondo */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='780' viewBox='0 0 390 780'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 470 C 80 430, 160 520, 250 475 S 380 435, 420 480'/><path d='M-20 492 C 80 452, 160 542, 250 497 S 380 457, 420 502'/><path d='M-20 514 C 80 474, 160 564, 250 519 S 380 479, 420 524'/><path d='M-20 536 C 80 496, 160 586, 250 541 S 380 501, 420 546'/><path d='M-20 558 C 80 518, 160 608, 250 563 S 380 523, 420 568'/><path d='M-20 580 C 80 540, 160 630, 250 585 S 380 545, 420 590'/><path d='M-20 602 C 80 562, 160 652, 250 607 S 380 567, 420 612'/><path d='M-20 624 C 80 584, 160 674, 250 629 S 380 589, 420 634'/><path d='M-20 646 C 80 606, 160 696, 250 651 S 380 611, 420 656'/><path d='M-20 668 C 80 628, 160 718, 250 673 S 380 633, 420 678'/><path d='M-20 690 C 80 650, 160 740, 250 695 S 380 655, 420 700'/><path d='M-20 712 C 80 672, 160 762, 250 717 S 380 677, 420 722'/><path d='M-20 734 C 80 694, 160 784, 250 739 S 380 699, 420 744'/><path d='M-20 756 C 80 716, 160 806, 250 761 S 380 721, 420 766'/><path d='M-20 778 C 80 738, 160 828, 250 783 S 380 743, 420 788'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: auto, auto;
+    padding: 40px 24px 36px;
+  }
+  .encabezado { display: flex; justify-content: space-between; font-size: 13px; color: var(--apagado); }
+  h1 { font-weight: 500; font-size: 34px; letter-spacing: -0.03em; line-height: 1.1; margin: 28px 0 8px; }
+  .frase { font-size: 15px; color: var(--apagado); line-height: 1.45; max-width: 30ch; }
+
+  .cuadricula {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .celda {
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--linea);
+    background: rgba(26, 25, 23, 0.92);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .celda::before {
+    content: "";
+    position: absolute;
+    left: -1px; top: -1px;
+    width: 28px; height: 3px;
+    background: var(--color);
+  }
+  .cabecera { display: flex; justify-content: space-between; align-items: flex-start; }
+  .icono {
+    width: 26px; height: 26px;
+    stroke: var(--color);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  .nombre { font-size: 13px; color: var(--apagado); }
+  .cifra {
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color);
+    line-height: 1;
+  }
+  .cifra small { font-size: 14px; color: var(--apagado); letter-spacing: 0; }
+  .detalle { font-size: 12px; color: var(--apagado); line-height: 1.35; margin-top: 6px; }
+
+  a.celda { color: inherit; text-decoration: none; }
+  a.celda:hover { border-color: #4a4740; }
+  a.celda:focus-visible { outline: 1px solid var(--color); outline-offset: 2px; }
+  .ajustes { color: var(--apagado); text-decoration: none; border-bottom: 1px solid var(--linea); padding-bottom: 1px; }
+  .pie { margin-top: 30px; font-size: 13px; color: var(--apagado); line-height: 1.5; }
+
+  .celda.apagada { opacity: .45; }
+  .cifra.vacia { color: var(--apagado); }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+  <main class="pantalla">
+    <div class="encabezado"><span id="fecha"></span><a class="ajustes" href="ajustes.html" aria-label="Ajustes">Ajustes</a></div>
+    <h1 id="saludo">Hola.</h1>
+    <p class="frase" id="frase"></p>
+
+    <section class="cuadricula">
+      <a class="celda" href="fitness.html" style="--color: var(--fitness)">
+        <div class="cabecera"><span class="nombre">Fitness</span>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l1.5-2.5L11.5 14l1.5-2h6"/></svg></div>
+        <div><div class="cifra" id="cFitness">–</div><div class="detalle" id="dFitness">Calorías que te quedan</div></div>
+      </a>
+      <a class="celda" href="recordatorios.html" style="--color: var(--recordatorios)">
+        <div class="cabecera"><span class="nombre">Recordatorios</span>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+        <div><div class="cifra" id="cRec">–</div><div class="detalle" id="dRec">Tareas que faltan hoy</div></div>
+      </a>
+      <a class="celda" href="finanzas.html" style="--color: var(--finanzas)">
+        <div class="cabecera"><span class="nombre">Finanzas</span>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 2.6 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/></svg></div>
+        <div><div class="cifra" id="cFin">–</div><div class="detalle" id="dFin">Lo que te queda de la semana</div></div>
+      </a>
+      <a class="celda" href="sueno.html" style="--color: var(--sueno)" id="celdaSueno">
+        <div class="cabecera"><span class="nombre">Sueño</span>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V8"/><path d="M4 14h16v3"/><path d="M20 14v-2a3 3 0 0 0-3-3h-6v5"/><path d="M6 9.5h4.5"/></svg></div>
+        <div><div class="cifra" id="cSueno">–</div><div class="detalle" id="dSueno">Horas en cama anoche</div></div>
+      </a>
+    </section>
+
+    <p class="pie" id="pie"></p>
+    <p class="modo-local-aviso">Modo de prueba: sin conexión a la base de datos, todo queda guardado solo en este teléfono.</p>
+  </main>
+  <script type="module" src="/src/paginas/inicio.js"></script>
+</body>
+</html>

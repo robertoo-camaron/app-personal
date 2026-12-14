@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Recordatorios, detalle</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; -webkit-font-smoothing: antialiased; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='420' viewBox='0 0 390 420'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 120 C 80 80, 160 170, 250 125 S 380 85, 420 130'/><path d='M-20 142 C 80 102, 160 192, 250 147 S 380 107, 420 152'/><path d='M-20 164 C 80 124, 160 214, 250 169 S 380 129, 420 174'/><path d='M-20 186 C 80 146, 160 236, 250 191 S 380 151, 420 196'/><path d='M-20 208 C 80 168, 160 258, 250 213 S 380 173, 420 218'/><path d='M-20 230 C 80 190, 160 280, 250 235 S 380 195, 420 240'/><path d='M-20 252 C 80 212, 160 302, 250 257 S 380 217, 420 262'/><path d='M-20 274 C 80 234, 160 324, 250 279 S 380 239, 420 284'/><path d='M-20 296 C 80 256, 160 346, 250 301 S 380 261, 420 306'/><path d='M-20 318 C 80 278, 160 368, 250 323 S 380 283, 420 328'/><path d='M-20 340 C 80 300, 160 390, 250 345 S 380 305, 420 350'/><path d='M-20 362 C 80 322, 160 412, 250 367 S 380 327, 420 372'/><path d='M-20 384 C 80 344, 160 434, 250 389 S 380 349, 420 394'/></g></svg>");
+    background-repeat: no-repeat; background-position: center bottom;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; }
+  .zona { font-size: 13px; color: var(--z); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--z); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; line-height: 1.15; }
+  .sub { font-size: 14px; color: var(--apagado); line-height: 1.45; }
+  .cifra { font-size: 56px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--z); font-variant-numeric: tabular-nums; }
+  .cifra small { font-size: 16px; color: var(--apagado); letter-spacing: 0; margin-left: 4px; }
+  .seccion { margin-top: 30px; }
+  .seccion > h2 { font-size: 13px; font-weight: 500; color: var(--apagado); display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--linea); }
+  .seccion > h2 span { font-weight: 400; }
+  .tarjeta { border: 1px solid var(--linea); padding: 16px; position: relative; background: rgba(26,25,23,.92); }
+  .tarjeta::before { content: ""; position: absolute; left: -1px; top: -1px; width: 24px; height: 3px; background: var(--z); }
+  .boton { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
+  .boton:hover { border-color: var(--apagado); }
+  .boton.lleno { background: var(--z); border-color: var(--z); color: var(--fondo); }
+  .fila-botones { display: flex; gap: 8px; margin-top: 14px; }
+  .fila-botones .boton { flex: 1; }
+  .nota { font-size: 12px; color: var(--apagado); margin-top: 12px; line-height: 1.5; }
+  .datos { display: flex; gap: 16px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .datos b { color: var(--texto); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--z); color: var(--texto); background: var(--sel); }
+  .campo { width: 100%; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 17px; padding: 8px 0; outline: none; font-variant-numeric: tabular-nums; }
+  .campo:focus { border-bottom-color: var(--z); }
+  .caja { width: 18px; height: 18px; border: 1.5px solid var(--apagado); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .ok .caja { background: var(--z); border-color: var(--z); }
+  .ok .caja::after { content: ""; width: 8px; height: 4px; border-left: 1.5px solid var(--fondo); border-bottom: 1.5px solid var(--fondo); transform: translateY(-1px) rotate(-45deg); }
+  .oculto { display: none !important; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--z); outline-offset: 2px; }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  @media (prefers-reduced-motion: no-preference) { .anima { transition: all .25s ease; } }
+
+  .pantalla { --z: var(--recordatorios); }
+  .principal { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
+  .principal .cifra { font-size: 72px; }
+  .principal .txt { font-size: 14px; color: var(--apagado); line-height: 1.45; margin-top: 6px; }
+  .tira { display: grid; grid-template-columns: repeat(var(--n), 14px); gap: 4px; margin-bottom: 8px; justify-content: end; }
+  .tira i { width: 14px; height: 14px; border: 1px solid var(--linea); }
+  .tira i.hecho { background: var(--recordatorios); border-color: var(--recordatorios); }
+  .tira-txt { font-size: 12px; color: var(--apagado); text-align: right; }
+
+  .momento { font-size: 12px; color: var(--apagado); margin-top: 18px; display: flex; justify-content: space-between; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+  .item .cuerpo { flex: 1; min-width: 0; }
+  .item .nom { font-size: 15px; }
+  .item small { display: block; font-size: 12px; color: var(--apagado); margin-top: 3px; }
+  .item.ok .nom { color: var(--apagado); text-decoration: line-through; text-decoration-color: var(--linea); }
+  .item .extra { font-size: 12px; color: var(--apagado); font-variant-numeric: tabular-nums; }
+  .vasos { display: flex; gap: 3px; margin-top: 7px; }
+  .vasos i { width: 10px; height: 14px; border: 1px solid var(--linea); }
+  .vasos i.lleno { background: var(--recordatorios); border-color: var(--recordatorios); }
+  .mas { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .enlace-zona { font-size: 12px; color: var(--fitness); }
+
+  .tarea .fecha { font-size: 12px; color: var(--apagado); text-align: right; min-width: 64px; }
+  .tarea.pronto .fecha { color: var(--recordatorios); }
+
+  .constancia { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  .constancia th { font-weight: 400; color: var(--apagado); font-size: 11px; padding: 6px 0; text-align: center; }
+  .constancia th:first-child { text-align: left; }
+  .constancia th.hoy { color: var(--texto); }
+  .constancia td { padding: 8px 0; border-top: 1px solid var(--linea); text-align: center; }
+  .constancia td:first-child { text-align: left; padding-right: 6px; }
+  .constancia td:last-child { text-align: right; color: var(--apagado); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .p { display: inline-block; width: 10px; height: 10px; vertical-align: middle; }
+  .p.si { background: var(--recordatorios); }
+  .p.no { border: 1px solid var(--apagado); }
+  .p.nada { width: 6px; height: 1px; background: var(--linea); }
+  .p.futuro { border: 1px dashed var(--linea); }
+  .claves { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--apagado); margin-top: 10px; }
+  .claves span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .aviso { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .aviso small { display: block; font-size: 12px; color: var(--apagado); margin-top: 3px; }
+  .aviso b { font-weight: 300; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .interruptor { width: 40px; height: 22px; border: 1px solid var(--linea); position: relative; cursor: pointer; background: none; flex-shrink: 0; }
+  .interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; background: var(--apagado); transition: left .2s; }
+  .interruptor[aria-checked="true"] { border-color: var(--recordatorios); }
+  .interruptor[aria-checked="true"]::after { left: 21px; background: var(--recordatorios); }
+
+  .nuevo { display: flex; gap: 8px; margin-top: 16px; align-items: flex-end; }
+  .nuevo .campo { flex: 1; }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+<style>
+  .editar-btn { background: none; border: none; color: var(--apagado); font: inherit; font-size: 12px; cursor: pointer; padding: 4px; }
+  .editor { padding: 10px 0 14px 30px; border-bottom: 1px solid var(--linea); }
+  .editor label { display: block; font-size: 12px; color: var(--apagado); margin: 10px 0 6px; }
+  .editor input[type=time] { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; padding: 6px; }
+  select.campo option { background: #1a1917; }
+</style>
+</head>
+<body>
+<main class="pantalla">
+  <div class="cabeza"><a class="volver" href="inicio.html" data-volver="inicio.html" aria-label="Volver al inicio">‹</a><span class="zona">Recordatorios</span></div>
+  <h1>Lo de hoy</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="principal">
+    <div><div class="cifra" id="faltan">–</div><p class="txt" id="faltanTxt">te faltan hoy</p></div>
+    <div><div class="tira" id="tira"></div><p class="tira-txt" id="tiraTxt"></p></div>
+  </section>
+
+  <div id="lista"><p class="cargando">Cargando…</p></div>
+
+  <div class="nuevo">
+    <input class="campo" id="nuevoTxt" placeholder="Agregar un hábito o una tarea" aria-label="Nuevo hábito o tarea">
+    <button class="boton" id="nuevoBtn">Agregar</button>
+  </div>
+  <div class="oculto" id="nuevoOpc" style="margin-top:10px">
+    <div class="chips" id="nuevoFrec"></div>
+    <div class="oculto" id="nuevoFecha" style="margin-top:10px"><input class="campo" type="date" id="nuevoFechaInp"></div>
+  </div>
+
+  <section class="seccion">
+    <h2>Con fecha <span>tareas de una vez</span></h2>
+    <div id="tareas"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Tu constancia <span id="rangoSem"></span></h2>
+    <table class="constancia" id="constancia"></table>
+    <div class="claves"><span><i class="p si"></i>Hecho</span><span><i class="p no"></i>Tocaba, no se hizo</span><span><i class="p nada"></i>No tocaba</span></div>
+    <p class="nota">Lo que no se hizo se ve apagado, no en rojo. Lo que cuenta es la semana, no un día.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Avisos <span id="nAvisos"></span></h2>
+    <div id="avisos"></div>
+    <p class="nota">Nunca hay avisos de "no cumpliste". Si el teléfono pierde un aviso, la lista igual está aquí. Para que un hábito avise, tócale "Editar" y ponle hora.</p>
+  </section>
+</main>
+<script type="module" src="/src/paginas/recordatorios.js"></script>
+</body>
+</html>

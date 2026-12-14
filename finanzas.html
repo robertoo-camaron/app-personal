@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App personal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Finanzas, detalle</title>
+<style>
+  :root {
+    --fondo: #1a1917; --texto: #e8e4dc; --apagado: #7c786f; --linea: #34322d; --sel: #24231f;
+    --fitness: #8ea3b0; --recordatorios: #b9563c; --finanzas: #9aae95; --sueno: #d9d2c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  body { background: #0e0d0c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--texto); display: flex; justify-content: center; padding: 24px 12px; -webkit-font-smoothing: antialiased; }
+  .pantalla {
+    width: 390px; max-width: 100%; min-height: 780px; background-color: var(--fondo); padding: 28px 24px 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='420' viewBox='0 0 390 420'><g fill='none' stroke='%23e8e4dc' stroke-opacity='0.022' stroke-width='1'><path d='M-20 120 C 80 80, 160 170, 250 125 S 380 85, 420 130'/><path d='M-20 142 C 80 102, 160 192, 250 147 S 380 107, 420 152'/><path d='M-20 164 C 80 124, 160 214, 250 169 S 380 129, 420 174'/><path d='M-20 186 C 80 146, 160 236, 250 191 S 380 151, 420 196'/><path d='M-20 208 C 80 168, 160 258, 250 213 S 380 173, 420 218'/><path d='M-20 230 C 80 190, 160 280, 250 235 S 380 195, 420 240'/><path d='M-20 252 C 80 212, 160 302, 250 257 S 380 217, 420 262'/><path d='M-20 274 C 80 234, 160 324, 250 279 S 380 239, 420 284'/><path d='M-20 296 C 80 256, 160 346, 250 301 S 380 261, 420 306'/><path d='M-20 318 C 80 278, 160 368, 250 323 S 380 283, 420 328'/><path d='M-20 340 C 80 300, 160 390, 250 345 S 380 305, 420 350'/><path d='M-20 362 C 80 322, 160 412, 250 367 S 380 327, 420 372'/><path d='M-20 384 C 80 344, 160 434, 250 389 S 380 349, 420 394'/></g></svg>");
+    background-repeat: no-repeat; background-position: center bottom;
+  }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; }
+  .volver { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: none; border: 1px solid var(--linea); color: var(--apagado); width: 32px; height: 32px; font-size: 16px; }
+  .zona { font-size: 13px; color: var(--z); display: flex; gap: 8px; align-items: center; }
+  .zona::before { content: ""; width: 16px; height: 2px; background: var(--z); }
+  h1 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 22px 0 4px; line-height: 1.15; }
+  .sub { font-size: 14px; color: var(--apagado); line-height: 1.45; }
+  .cifra { font-size: 56px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--z); font-variant-numeric: tabular-nums; }
+  .cifra small { font-size: 16px; color: var(--apagado); letter-spacing: 0; margin-left: 4px; }
+  .seccion { margin-top: 30px; }
+  .seccion > h2 { font-size: 13px; font-weight: 500; color: var(--apagado); display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--linea); }
+  .seccion > h2 span { font-weight: 400; }
+  .tarjeta { border: 1px solid var(--linea); padding: 16px; position: relative; background: rgba(26,25,23,.92); }
+  .tarjeta::before { content: ""; position: absolute; left: -1px; top: -1px; width: 24px; height: 3px; background: var(--z); }
+  .boton { background: none; border: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 14px; padding: 9px 12px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
+  .boton:hover { border-color: var(--apagado); }
+  .boton.lleno { background: var(--z); border-color: var(--z); color: var(--fondo); }
+  .fila-botones { display: flex; gap: 8px; margin-top: 14px; }
+  .fila-botones .boton { flex: 1; }
+  .nota { font-size: 12px; color: var(--apagado); margin-top: 12px; line-height: 1.5; }
+  .datos { display: flex; gap: 16px; font-size: 13px; color: var(--apagado); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .datos b { color: var(--texto); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: none; border: 1px solid var(--linea); color: var(--apagado); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--z); color: var(--texto); background: var(--sel); }
+  .campo { width: 100%; background: none; border: none; border-bottom: 1px solid var(--linea); color: var(--texto); font: inherit; font-size: 17px; padding: 8px 0; outline: none; font-variant-numeric: tabular-nums; }
+  .campo:focus { border-bottom-color: var(--z); }
+  .caja { width: 18px; height: 18px; border: 1.5px solid var(--apagado); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .ok .caja { background: var(--z); border-color: var(--z); }
+  .ok .caja::after { content: ""; width: 8px; height: 4px; border-left: 1.5px solid var(--fondo); border-bottom: 1.5px solid var(--fondo); transform: translateY(-1px) rotate(-45deg); }
+  .oculto { display: none !important; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--z); outline-offset: 2px; }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  @media (prefers-reduced-motion: no-preference) { .anima { transition: all .25s ease; } }
+
+  .pantalla { --z: var(--finanzas); }
+  .principal { margin-top: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
+  .principal .cifra { font-size: 60px; }
+  .principal p { font-size: 14px; color: var(--apagado); margin-top: 8px; line-height: 1.45; }
+  .principal p b { color: var(--texto); font-weight: 400; }
+  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--linea); }
+  .tres div { padding: 12px 0; }
+  .tres div + div { border-left: 1px solid var(--linea); padding-left: 12px; }
+  .tres small { font-size: 12px; color: var(--apagado); }
+  .tres p { font-size: 19px; font-weight: 300; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  #ritmo { display: block; margin-top: 12px; }
+  .leyenda { display: flex; gap: 16px; font-size: 12px; color: var(--apagado); margin-top: 6px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .leyenda i { width: 16px; height: 0; border-top: 1.5px solid var(--finanzas); display: inline-block; }
+  .leyenda i.pasada { border-top: 1.5px dashed var(--apagado); }
+  .frase-ritmo { font-size: 14px; margin-top: 12px; line-height: 1.45; }
+  .frase-ritmo b { color: var(--finanzas); font-weight: 400; }
+
+  .sobre { padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  .sobre .arriba { display: flex; justify-content: space-between; font-size: 15px; }
+  .sobre .arriba span:last-child { font-variant-numeric: tabular-nums; }
+  .sobre .abajo { display: flex; justify-content: space-between; font-size: 12px; color: var(--apagado); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .pista { height: 3px; background: var(--linea); margin-top: 9px; position: relative; }
+  .pista i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--finanzas); }
+  .sobre.pasado .pista i { background: var(--recordatorios); }
+  .sobre.pasado .abajo span:last-child { color: var(--texto); }
+
+  .ahorro { margin-top: 14px; }
+  .ahorro .fila { display: flex; justify-content: space-between; align-items: flex-end; }
+  .ahorro .pct { font-size: 48px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--finanzas); font-variant-numeric: tabular-nums; }
+  .ahorro .pct small { font-size: 16px; color: var(--apagado); letter-spacing: 0; }
+  .ahorro .fila p { text-align: right; font-size: 13px; color: var(--apagado); line-height: 1.45; }
+  .ahorro .fila p b { color: var(--texto); font-weight: 400; font-size: 15px; }
+  .escalera { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; margin-top: 14px; }
+  .escalera i { height: 22px; border: 1px solid var(--linea); }
+  .escalera i.lleno { background: var(--finanzas); border-color: var(--finanzas); }
+  .escalera i.esta { background: var(--finanzas); border-color: var(--finanzas); opacity: .5; }
+  .colchon { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin-top: 18px; font-size: 15px; }
+  .colchon span:last-child { color: var(--apagado); font-size: 13px; }
+
+  .dia-mov { font-size: 12px; color: var(--apagado); margin-top: 14px; }
+  .mov { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .mov small { display: block; font-size: 12px; color: var(--apagado); margin-top: 2px; }
+  .mov .monto { font-variant-numeric: tabular-nums; }
+  .mov .monto.entra { color: var(--finanzas); }
+  .form { margin-top: 12px; }
+  .form label { font-size: 12px; color: var(--apagado); display: block; margin: 12px 0 6px; }
+  .form .monto-grande { font-size: 30px; font-weight: 300; }
+  .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+</style>
+<link rel="stylesheet" href="/src/app.css">
+<style>
+  .mov button.borrar { background: none; border: none; color: var(--apagado); font: inherit; font-size: 12px; cursor: pointer; margin-left: 8px; }
+  .meta-nueva { margin-top: 12px; }
+  .meta-otra { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .meta-otra button { background: none; border: none; color: var(--apagado); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<main class="pantalla">
+  <div class="cabeza"><a class="volver" href="inicio.html" data-volver="inicio.html" aria-label="Volver al inicio">‹</a><span class="zona">Finanzas</span></div>
+  <h1>Tu semana de plata</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="principal">
+    <div class="cifra" id="queda">–</div>
+    <p id="quedaTxt"></p>
+  </section>
+  <div class="tres">
+    <div><small>Entró</small><p id="entro">–</p></div>
+    <div><small>Separado</small><p id="separado">–</p></div>
+    <div><small>Gastado</small><p id="gastado">–</p></div>
+  </div>
+
+  <div class="acciones">
+    <button class="boton lleno" data-abrir="gasto">Anotar gasto</button>
+    <button class="boton" data-abrir="ingreso">Llegó plata extra</button>
+  </div>
+  <div class="form oculto" id="form">
+    <label for="fMonto" id="fTitulo">Cuánto gastaste</label>
+    <input class="campo monto-grande" id="fMonto" inputmode="numeric" placeholder="$0">
+    <div id="fCats"><label>En qué</label><div class="chips" id="cats"></div></div>
+    <label for="fNota">Nota, si quieres</label>
+    <input class="campo" id="fNota" placeholder="Pan de la esquina">
+    <div class="fila-botones"><button class="boton lleno" id="fGuardar">Guardar</button><button class="boton" id="fCancelar">Cancelar</button></div>
+    <p class="nota" id="fAyuda"></p>
+  </div>
+
+  <section class="seccion">
+    <h2>Cómo vas <span>gasto acumulado</span></h2>
+    <svg id="ritmo" width="342" height="170" viewBox="0 0 342 170" role="img" aria-label="Gasto acumulado de esta semana comparado con la semana pasada" style="max-width:100%"></svg>
+    <div class="leyenda"><span><i></i>Esta semana</span><span><i class="pasada"></i>Semana pasada</span></div>
+    <p class="frase-ritmo" id="fraseRitmo"></p>
+  </section>
+
+  <section class="seccion">
+    <h2>Dónde va la plata <span>lo que queda en cada parte</span></h2>
+    <div id="sobres"></div>
+    <p class="nota"><a href="configuracion.html#paso=gastos" style="color:inherit">Cambiar las partes y sus montos</a></p>
+  </section>
+
+  <section class="seccion">
+    <h2>Ahorro <span>la meta principal sale en el inicio</span></h2>
+    <div id="ahorro"></div>
+    <div class="colchon" id="colchon"></div>
+    <button class="boton" id="nuevaMeta" style="margin-top:12px;width:100%">Nueva meta de ahorro</button>
+    <div class="form oculto meta-nueva" id="formMeta">
+      <label for="mNombre">Para qué</label><input class="campo" id="mNombre" placeholder="Fondo de emergencia">
+      <label for="mObjetivo">Cuánto</label><input class="campo" id="mObjetivo" inputmode="numeric" placeholder="$300.000">
+      <label for="mYa">Lo que ya tienes, si algo</label><input class="campo" id="mYa" inputmode="numeric" placeholder="$0">
+      <div class="fila-botones"><button class="boton lleno" id="mGuardar">Guardar</button><button class="boton" id="mCancelar">Cancelar</button></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Movimientos <span id="nMov"></span></h2>
+    <div id="movs"></div>
+  </section>
+  <p class="nota" style="margin-top:20px">Tu plata de la semana se cambia en <a href="configuracion.html#paso=presupuesto" style="color:inherit">ajustes</a>. En iPhone también puedes anotar gastos con Siri: el atajo está en Ajustes.</p>
+</main>
+<script type="module" src="/src/paginas/finanzas.js"></script>
+</body>
+</html>
