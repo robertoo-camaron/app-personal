@@ -1,5 +1,5 @@
 // Service worker: abre la app sin conexión (último contenido visto) y muestra los avisos.
-const CACHE = 'app-personal-v1';
+const CACHE = 'app-personal-v2';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
