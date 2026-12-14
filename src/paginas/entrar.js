@@ -5,6 +5,7 @@ const error = t => { $('aviso').textContent = t; $('aviso').className = 'aviso v
 const limpiar = () => { $('aviso').className = 'aviso'; };
 const traducir = e => {
   const m = (e && e.message) || '';
+  if (/not authorized/i.test(m)) return 'Todavía no se pueden crear cuentas nuevas con este correo: falta configurar el envío de correos de la app.';
   if (/rate|seconds|security purposes/i.test(m)) return 'Ya pediste un código hace poco. Espera un minuto y vuelve a intentarlo.';
   if (/expired|invalid|token/i.test(m)) return 'Ese código no sirve o ya venció. Revisa los números o pide uno nuevo.';
   if (/fetch|network/i.test(m)) return 'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
