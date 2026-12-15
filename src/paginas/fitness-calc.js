@@ -3,10 +3,10 @@ export function comidasDelDia(sem, P, fecha) {
   const dia = sem.dias.find(d => d.fecha === fecha);
   const marcado = sem.estado.comido[fecha] || {};
   const out = [];
-  for (const tipo of ['desayuno', 'cena']) {
-    if (!P.comida.comidas.includes(tipo) || !dia?.[tipo]) continue;
-    const r = sem.receta(dia[tipo]), por = sem.porcion(r), m = marcado[tipo];
-    out.push({ tipo, dia, receta: r, kcal: m?.otra ? m.otra.kcal : por.kcal, prot: m?.otra ? m.otra.prot : por.prot, costo: m?.otra ? 0 : por.costo,
+  for (const p of dia?.platos || []) {
+    const r = sem.receta(p.id); if (!r) continue;
+    const por = sem.porcion(r, p.tipo), m = marcado[p.clave];
+    out.push({ tipo: p.tipo, clave: p.clave, etiqueta: p.nombre, sobra: p.sobra, dia, receta: r, kcal: m?.otra ? m.otra.kcal : por.kcal, prot: m?.otra ? m.otra.prot : por.prot, costo: m?.otra ? 0 : por.costo,
       nombre: m?.otra ? m.otra.nombre : r.nombre, hecha: !!m, hora: m?.hora, otra: !!m?.otra });
   }
   return out;

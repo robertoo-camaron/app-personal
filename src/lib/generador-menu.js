@@ -17,7 +17,6 @@ export const AJUSTES = {
   desayunoMaxSemana: 2,       // un mismo desayuno, como mucho 2 veces a la semana
   sobrecostoSuper: 1.25,      // si no compras en feria, lo de feria cuesta ~25 % más (estimación hasta tener ODEPA por canal)
   pisoProteinaGkg: 1.4,       // nunca proponer menos de 1,4 g de proteína por kg (ISSN, Jäger 2017)
-  repartoComidas: { desayuno: 0.43, cena: 0.57 }, // reparto de calorías cuando se planifican 2 comidas
   kcalReferencia: 2250,       // las porciones del recetario están hechas para 2.250 kcal al día
   protReferencia: 160,        // y 160 g de proteína al día
   // fase B: en qué se gasta lo que sobra del presupuesto (puntos de agrado)
@@ -53,23 +52,42 @@ export function precioKg(nombre, ctx) {
   return base.clp_kg;
 }
 
+// ---------------------------------------------------------------- comidas del día
+// Las recetas vienen en tres tamaños (pool): desayuno, cena y colación. El almuerzo usa recetas de cena
+// y la once, de desayuno. Cada comida pesa una parte del día; con desayuno y cena (lo de Nicolás) el reparto
+// es 3/7 y 4/7, igual que las porciones del recetario. Si alguien come más veces, cada plato es más chico.
+export const COMIDAS = ['desayuno', 'almuerzo', 'once', 'cena', 'colacion'];
+export const POOL = { desayuno: 'desayuno', once: 'desayuno', almuerzo: 'cena', cena: 'cena', colacion: 'colacion' };
+export const PESO_COMIDA = { desayuno: 3, almuerzo: 4, once: 2, cena: 4, colacion: 1 };
+const PESO_REF = 7; // desayuno + cena: el día de referencia del recetario
+export const poolDe = c => POOL[c] || c;
+export const comeEn = (m, comida) => comida === 'colacion' ? (m.colaciones || 0) > 0 : (m.comidas || ['desayuno', 'cena']).includes(comida);
+// Parte del día de esta persona que va en UNA comida de ese tipo (en una colación, si son varias).
+// Si come menos comidas que la referencia, las que no planifica las come fuera: no se le carga todo a la cena.
+export function parteComida(m, comida) {
+  if (!comeEn(m, comida)) return 0;
+  const cs = (m.comidas || ['desayuno', 'cena']).filter(c => c !== 'colacion');
+  const tot = cs.reduce((t, c) => t + (PESO_COMIDA[c] || 0), 0) + (m.colaciones || 0) * PESO_COMIDA.colacion;
+  return PESO_COMIDA[comida] / Math.max(tot, PESO_REF);
+}
+export const partePlanificada = m => COMIDAS.reduce((t, c) => t + parteComida(m, c) * (c === 'colacion' ? (m.colaciones || 0) : 1), 0) || 1;
+const escala = (m, comida) => parteComida(m, comida) / (PESO_COMIDA[poolDe(comida)] / PESO_REF);
+
 // Factor de porciones: cuánto de la receta comen todos los del hogar en esa comida.
-// La receta está hecha para la meta de referencia (2.250 kcal al día en dos comidas).
+// La receta está hecha para la meta de referencia (2.250 kcal al día; su comida pesa su parte del día).
 export function porciones(comida, hogar) {
-  return hogar.miembros
-    .filter(m => m.comidas.includes(comida))
-    .reduce((t, m) => t + m.metaKcal / AJUSTES.kcalReferencia, 0);
+  return hogar.miembros.reduce((t, m) => t + m.metaKcal / AJUSTES.kcalReferencia * escala(m, comida), 0);
 }
 
 // Cada persona tiene su objetivo: alguien que mantiene come menos proteína por caloría que Nicolás,
 // y alguien que sube de peso, más base. Por eso la parte proteica de la olla se escala por la meta de
 // proteína y el resto (base, verduras, aceite) por las calorías que no vienen de la proteína.
 export function factores(comida, hogar) {
-  const ms = hogar.miembros.filter(m => m.comidas.includes(comida));
+  const ms = hogar.miembros.filter(m => comeEn(m, comida));
   const restoRef = AJUSTES.kcalReferencia - 4 * AJUSTES.protReferencia;
   return {
-    prot: ms.reduce((t, m) => t + (m.metaProt ?? AJUSTES.protReferencia * m.metaKcal / AJUSTES.kcalReferencia) / AJUSTES.protReferencia, 0),
-    resto: ms.reduce((t, m) => t + Math.max(0.3, (m.metaKcal - 4 * (m.metaProt ?? 0.0711 * m.metaKcal)) / restoRef), 0)
+    prot: ms.reduce((t, m) => t + escala(m, comida) * (m.metaProt ?? AJUSTES.protReferencia * m.metaKcal / AJUSTES.kcalReferencia) / AJUSTES.protReferencia, 0),
+    resto: ms.reduce((t, m) => t + escala(m, comida) * Math.max(0.3, (m.metaKcal - 4 * (m.metaProt ?? 0.0711 * m.metaKcal)) / restoRef), 0)
   };
 }
 
@@ -92,11 +110,12 @@ export function gramosReceta(r, ctx, f = 1, fac = { prot: 1, resto: 1 }) {
   return out;
 }
 
-// Costo, kcal y proteína de una receta para todo el hogar.
-export function evaluarReceta(r, ctx, f = 1) {
-  const p = porciones(r.comida, ctx.hogar);
-  let costo = 60 * p, kcal = 0, prot = 0; // 60 = condimentos por porción
-  for (const { nombre, g } of gramosReceta(r, ctx, f, factores(r.comida, ctx.hogar))) {
+// Costo, kcal y proteína de una receta para todo el hogar, servida como `comida` (almuerzo usa recetas de cena).
+export const condimentos = comida => poolDe(comida) === 'colacion' ? 0 : 60; // $ por porción
+export function evaluarReceta(r, ctx, f = 1, comida = r.comida) {
+  const p = porciones(comida, ctx.hogar);
+  let costo = condimentos(comida) * p, kcal = 0, prot = 0;
+  for (const { nombre, g } of gramosReceta(r, ctx, f, factores(comida, ctx.hogar))) {
     const info = ctx.precios[nombre];
     costo += g * precioKg(nombre, ctx) / 1000;
     kcal += g * info.kcal_100g / 100;
@@ -127,16 +146,18 @@ const mesDe = f => f.getUTCMonth() + 1;
 const diasEntre = (a, b) => Math.round((b - a) / DIA);
 
 // ---------------------------------------------------------------- candidatos
+const PRINCIPAL = c => poolDe(c) === 'cena'; // almuerzo y cena: platos de olla, con historial y bloques
 function candidatos(comida, fecha, ctx, ventana) {
-  const { preferencias: pref } = ctx;
+  const { preferencias: pref } = ctx, pool = poolDe(comida);
   return ctx.recetas.filter(r => {
-    if (r.comida !== comida) return false;
+    if (r.comida !== pool) return false;
+    if (comida === 'once' && r.comidas && !r.comidas.includes('once')) return false;
     if (!r.meses.includes(mesDe(fecha))) return false;                       // temporada
     if (pref.noMas.includes(r.id)) return false;                              // "no más"
     if (r.ingredientes.some(i => pref.evitar.includes(i.nombre))) return false; // alergias y "no me gusta"
-    if (comida === 'cena' && ventana > 0) {
+    if (PRINCIPAL(comida) && ventana > 0) {
       const ult = ctx.historial[r.id];
-      const v = Math.max(ventana, ventana > 0 ? (AJUSTES.minDiasPorReceta[r.id] || 0) : 0);
+      const v = Math.max(ventana, AJUSTES.minDiasPorReceta[r.id] || 0);
       if (ult && diasEntre(ult, fecha) < v) return false;                     // no vuelve tan pronto
     }
     return true;
@@ -163,157 +184,223 @@ function agrado(r, fecha, ctx) {
   return s;
 }
 
-function puntajeMenu(m, ctx) {
+const principales = platos => [...(platos.cena || []), ...(platos.almuerzo || [])];
+function puntajeMenu(m) {
+  const P = m.platos, pr = principales(P);
   let s = 0;
-  for (const x of [...m.cenas, ...m.desayunos]) s += x.agrado;
-  s += 0.5 * new Set(m.cenas.map(x => x.receta.piezas.grupo_proteina)).size;
-  s += 0.3 * new Set(m.cenas.map(x => x.receta.piezas.grupo_tecnica)).size;
-  s += 0.3 * new Set(m.desayunos.map(x => x.receta.id)).size;
+  for (const items of Object.values(P)) for (const x of items) s += x.agrado;
+  s += 0.5 * new Set(pr.map(x => x.receta.piezas.grupo_proteina)).size;
+  s += 0.3 * new Set(pr.map(x => x.receta.piezas.grupo_tecnica)).size;
+  s += 0.3 * new Set([...(P.desayuno || []), ...(P.once || [])].map(x => x.receta.id)).size;
+  s += 0.2 * new Set((P.colacion || []).map(x => x.receta.id)).size;
   // lo que el presupuesto extra compra aunque no haya historial: las metas semanales de las Guías Alimentarias
   // y más variedad de bases. Sin esto, con $35.000 o $45.000 salía el mismo menú.
-  const veces = g => m.cenas.filter(x => x.receta.piezas.grupo_proteina === g).reduce((t, x) => t + x.bloque.fechas.length, 0);
+  const veces = g => (P.cena || pr).filter(x => x.receta.piezas.grupo_proteina === g).reduce((t, x) => t + x.fechas.length, 0);
   s += AJUSTES.puntosGuia * Math.min(AJUSTES.pescadoSemana, veces('Pescado'));
   s += AJUSTES.puntosGuia * Math.min(AJUSTES.legumbresSemana, veces('Legumbres'));
-  s += AJUSTES.puntosVariedadBase * new Set(m.cenas.map(x => x.receta.piezas.grupo_base)).size;
+  s += AJUSTES.puntosVariedadBase * new Set(pr.map(x => x.receta.piezas.grupo_base)).size;
   return s;
 }
 
 // ---------------------------------------------------------------- reglas del menú
-function cenasValidas(cenas, opciones) {
+// lista = platos de una comida (puede venir a medio armar); platos = el resto del menú ya elegido.
+function principalesValidos(lista, opciones, otra) {
   const ids = new Set(); let caras = 0;
-  for (let k = 0; k < cenas.length; k++) {
-    const c = cenas[k];
+  for (let k = 0; k < lista.length; k++) {
+    const c = lista[k];
     if (!c) continue;
-    if (c.bloque.fechas.length > 1 && !c.receta.lote) return false;
+    if (c.fechas.length > 1 && !c.receta.lote) return false;
     if (ids.has(c.receta.id) && !opciones.permitirRepetir) return false;
     ids.add(c.receta.id);
     if (c.cara) caras++;
-    const prev = cenas[k - 1];
+    const prev = lista[k - 1];
     if (prev && prev.receta.piezas.grupo_proteina === c.receta.piezas.grupo_proteina) return false;
+    // almuerzo: no el mismo plato que una cena de la semana, ni la misma proteína que la cena de esos días
+    if (otra && !opciones.permitirRepetir) {
+      if (otra.some(x => x.receta.id === c.receta.id)) return false;
+      if (otra[k] && otra[k].receta.piezas.grupo_proteina === c.receta.piezas.grupo_proteina) return false;
+    }
   }
   return caras <= AJUSTES.carasPorSemana;
 }
-function desayunosValidos(ds, opciones = {}) {
-  const n = {}, max = opciones.desayunoMax ?? AJUSTES.desayunoMaxSemana;
-  for (let k = 0; k < ds.length; k++) {
-    const d = ds[k]; if (!d) continue;
+function chicosValidos(lista, opciones, max, otra) {
+  const n = {};
+  for (let k = 0; k < lista.length; k++) {
+    const d = lista[k]; if (!d) continue;
     n[d.receta.id] = (n[d.receta.id] || 0) + 1;
     if (n[d.receta.id] > max) return false;
-    if (max <= AJUSTES.desayunoMaxSemana && ds[k - 1] && ds[k - 1].receta.id === d.receta.id) return false;
+    const prev = lista[k - 1];
+    if (max <= AJUSTES.desayunoMaxSemana && prev && prev.receta.id === d.receta.id) return false;
+    if (otra && otra[k] && otra[k].receta.id === d.receta.id) return false; // once distinta del desayuno del día
   }
   return true;
 }
+function colacionesValidas(lista, opciones, max) {
+  const n = {};
+  for (const c of lista) {
+    if (!c) continue;
+    n[c.receta.id] = (n[c.receta.id] || 0) + 1;
+    if (n[c.receta.id] > max) return false;
+    if (lista.some(x => x && x !== c && +x.fechas[0] === +c.fechas[0] && x.receta.id === c.receta.id)) return false; // no 2 iguales el mismo día
+  }
+  return true;
+}
+function validoComida(comida, lista, platos, opciones) {
+  if (comida === 'cena') return principalesValidos(lista, opciones, null);
+  if (comida === 'almuerzo') return principalesValidos(lista, opciones, platos.cena);
+  if (comida === 'desayuno') return chicosValidos(lista, opciones, opciones.desayunoMax ?? AJUSTES.desayunoMaxSemana, null);
+  if (comida === 'once') return chicosValidos(lista, opciones, opciones.desayunoMax ?? AJUSTES.desayunoMaxSemana, platos.desayuno);
+  return colacionesValidas(lista, opciones, opciones.colacionMax ?? 3);
+}
+// Un cambio en una comida puede romper otra (una cena nueva igual a un almuerzo): se revisa todo.
+const menuValido = (platos, opciones) => Object.entries(platos).every(([c, l]) => validoComida(c, l, platos, opciones));
 
 // ---------------------------------------------------------------- fase A: el menú más barato que cumple las reglas
+// Qué comidas se planifican: las que come alguien del hogar (orden fijo: primero las que condicionan a otras).
+const ORDEN = ['cena', 'almuerzo', 'desayuno', 'once', 'colacion'];
+export function comidasActivas(hogar) {
+  const xs = ORDEN.filter(c => hogar.miembros.some(m => comeEn(m, c)));
+  return xs.length ? xs : ['cena', 'desayuno'];
+}
+const nColaciones = hogar => Math.max(0, ...hogar.miembros.map(m => m.colaciones || 0));
+
 function opcionesPorSlot(ctx, fechas, bloques, ventana, fProteina) {
-  const evalCache = new Map();
-  const ev = r => { if (!evalCache.has(r.id)) evalCache.set(r.id, evaluarReceta(r, ctx, fProteina)); return evalCache.get(r.id); };
+  const cache = new Map();
+  const ev = (r, comida) => { const k = comida + '|' + r.id; if (!cache.has(k)) cache.set(k, evaluarReceta(r, ctx, fProteina, comida)); return cache.get(k); };
   const medianas = {};
-  for (const comida of ['desayuno', 'cena']) {
-    const cs = ctx.recetas.filter(r => r.comida === comida).map(r => evaluarReceta(r, ctx).costo / porciones(comida, ctx.hogar)).sort((a, b) => a - b);
-    medianas[comida] = cs[Math.floor(cs.length / 2)];
+  for (const pool of ['desayuno', 'cena', 'colacion']) {
+    const cs = ctx.recetas.filter(r => r.comida === pool).map(r => r.costo).sort((a, b) => a - b);
+    medianas[pool] = cs[Math.floor(cs.length / 2)] || Infinity;
   }
-  const item = (r, extra) => {
-    const e = ev(r);
-    const dias = extra.bloque ? extra.bloque.fechas.length : 1;
-    return { receta: r, ...extra, costo: e.costo * dias, kcal: e.kcal, prot: e.prot,
-      cara: e.costo / e.porciones > medianas[r.comida] * AJUSTES.factorCara,
-      agrado: agrado(r, extra.bloque ? extra.bloque.fechas[0] : extra.fecha, ctx) };
+  const item = (r, comida, fs, extra = {}) => {
+    const e = ev(r, comida);
+    return { receta: r, comida, fechas: fs, ...extra, costo: e.costo * fs.length, kcal: e.kcal, prot: e.prot,
+      cara: r.costo > medianas[r.comida] * AJUSTES.factorCara, agrado: agrado(r, fs[0], ctx) };
   };
-  const cenas = bloques.map(b => candidatos('cena', b.fechas[0], ctx, ventana).map(r => item(r, { bloque: b })).sort((a, b) => a.costo - b.costo));
-  const desayunos = fechas.map(f => candidatos('desayuno', f, ctx, 0).map(r => item(r, { fecha: f })).sort((a, b) => a.costo - b.costo));
-  return { cenas, desayunos };
+  const slots = {};
+  for (const comida of comidasActivas(ctx.hogar)) {
+    const lugares = PRINCIPAL(comida) ? bloques.map(b => b.fechas)
+      : comida === 'colacion' ? fechas.flatMap(f => Array.from({ length: nColaciones(ctx.hogar) }, () => [f]))
+      : fechas.map(f => [f]);
+    slots[comida] = lugares.map(fs => candidatos(comida, fs[0], ctx, PRINCIPAL(comida) ? ventana : 0)
+      .map(r => item(r, comida, fs)).sort((a, b) => a.costo - b.costo));
+  }
+  return slots;
 }
 
-function masBarato(slots, valido, opciones) {
+function masBarato(slots, valido) {
   // búsqueda en profundidad con poda por costo: con 30 cenas y 4 a 5 bloques es instantánea
-  let mejor = null, mejorCosto = Infinity;
+  let mejor = null, mejorCosto = Infinity, pasos = 0;
   const actual = [];
   const minRest = slots.map((_, k) => slots.slice(k).reduce((t, s) => t + (s[0]?.costo ?? Infinity), 0));
   (function dfs(k, costo) {
+    if (++pasos > 200000) return; // tope de seguridad: con muchas comidas la búsqueda se corta y queda la mejor encontrada
     if (costo + (minRest[k] || 0) >= mejorCosto) return;
     if (k === slots.length) { mejor = [...actual]; mejorCosto = costo; return; }
     for (const op of slots[k]) {
       if (costo + op.costo + (minRest[k + 1] || 0) >= mejorCosto) break;
       actual[k] = op;
-      if (valido(actual.slice(0, k + 1), opciones)) dfs(k + 1, costo + op.costo);
+      if (valido(actual.slice(0, k + 1))) dfs(k + 1, costo + op.costo);
     }
     actual.length = k;
   })(0, 0);
   return mejor;
 }
 
+function codicioso(slots, valido) {
+  const out = [];
+  for (const ops of slots) {
+    const op = ops.find(o => valido([...out, o]));
+    if (!op) return null;
+    out.push(op);
+  }
+  return out;
+}
+
 function construir(ctx, fechas, bloques, ventana, fProteina, opciones = {}) {
-  opciones = { ...opciones, desayunoMax: ctx._desayunoMax };
-  const s = opcionesPorSlot(ctx, fechas, bloques, ventana, fProteina);
-  const cenas = masBarato(s.cenas, cenasValidas, opciones);
-  const desayunos = masBarato(s.desayunos, desayunosValidos, opciones);
-  if (!cenas || !desayunos) return null;
-  const m = { cenas, desayunos, slots: s, opciones, f: fProteina };
+  const nCol = nColaciones(ctx.hogar);
+  const nColRec = ctx.recetas.filter(r => r.comida === 'colacion').length;
+  opciones = { ...opciones, desayunoMax: ctx._desayunoMax, colacionMax: Math.max(3, Math.ceil(7 * nCol / Math.max(1, nColRec))) };
+  const slots = opcionesPorSlot(ctx, fechas, bloques, ventana, fProteina);
+  const platos = {};
+  for (const comida of Object.keys(slots)) {
+    const valido = lista => validoComida(comida, lista, platos, opciones);
+    // las colaciones son intercambiables entre sí: basta tomar la más barata que respete las reglas en cada lugar
+    const elegidos = comida === 'colacion' ? codicioso(slots[comida], valido) : masBarato(slots[comida], valido);
+    if (!elegidos) return null;
+    platos[comida] = elegidos;
+  }
+  const m = { platos, slots, opciones, f: fProteina };
   asegurarProteina(m, ctx, fechas.length, fProteina);
   return m;
 }
 
-// Si alguien no come alguna de las comidas planificadas, su meta del menú es solo la parte de esas comidas.
-const partePlanificada = x => Math.min(1, (x.comidas || ['desayuno', 'cena']).reduce((t, c) => t + (AJUSTES.repartoComidas[c] || 0), 0)) || 1;
 const metaProteina = ctx => ctx.hogar.miembros.reduce((t, x) => t + x.metaProt * partePlanificada(x), 0);
 const cumpleProteina = (m, ctx, n, f = 1) => promedioProt(m, n) >= metaProteina(ctx) * AJUSTES.toleranciaProteina * f;
-const valido = (tipo, lista, opciones) => tipo === 'cenas' ? cenasValidas(lista, opciones) : desayunosValidos(lista, opciones);
+
+// Prueba cada cambio posible de un plato (una comida, un lugar) y devuelve el que más conviene según `nota`.
+function cadaCambio(m, fn) {
+  for (const [comida, lista] of Object.entries(m.platos)) lista.forEach((actual, k) => {
+    for (const op of m.slots[comida][k]) {
+      if (op.receta.id === actual.receta.id) continue;
+      const prueba = [...lista]; prueba[k] = op;
+      const platos = { ...m.platos, [comida]: prueba };
+      fn({ comida, k, op, actual, platos });
+    }
+  });
+}
 
 // Si el menú más barato no llega a la meta de proteína, se cambian platos por otros con más proteína,
 // eligiendo siempre el cambio que cuesta menos por gramo ganado.
 function asegurarProteina(m, ctx, n, fProteina) {
-  for (let vuelta = 0; vuelta < 30 && !cumpleProteina(m, ctx, n, fProteina); vuelta++) {
+  for (let vuelta = 0; vuelta < 40 && !cumpleProteina(m, ctx, n, fProteina); vuelta++) {
     let mejor = null;
-    for (const tipo of ['cenas', 'desayunos']) m[tipo].forEach((actual, k) => {
-      const dias = tipo === 'cenas' ? actual.bloque.fechas.length : 1;
-      for (const op of m.slots[tipo][k]) {
-        const dProt = (op.prot - actual.prot) * dias, dCosto = op.costo - actual.costo;
-        if (dProt <= 0) continue;
-        const prueba = [...m[tipo]]; prueba[k] = op;
-        if (!valido(tipo, prueba, m.opciones)) continue;
-        const r = Math.max(dCosto, 0) / dProt;
-        if (!mejor || r < mejor.r) mejor = { tipo, k, op, r };
-      }
+    cadaCambio(m, ({ comida, k, op, actual, platos }) => {
+      const dProt = (op.prot - actual.prot) * actual.fechas.length, dCosto = op.costo - actual.costo;
+      if (dProt <= 0) return;
+      if (!menuValido(platos, m.opciones)) return;
+      const r = Math.max(dCosto, 0) / dProt;
+      if (!mejor || r < mejor.r) mejor = { platos, r };
     });
     if (!mejor) break;
-    m[mejor.tipo] = [...m[mejor.tipo]]; m[mejor.tipo][mejor.k] = mejor.op;
+    m.platos = mejor.platos;
   }
 }
 
 // Lo que de verdad sale del bolsillo: la lista de compras (ya descontado lo que hay en casa) más condimentos.
 export function costoMenu(m, ctx) {
   const lista = listaDeCompras(m, ctx).reduce((t, x) => t + x.precio, 0);
-  const porc = m.cenas.reduce((t, c) => t + porciones('cena', ctx.hogar) * c.bloque.fechas.length, 0) + m.desayunos.length * porciones('desayuno', ctx.hogar);
-  return lista + 60 * porc;
+  let cond = 0;
+  for (const [comida, items] of Object.entries(m.platos))
+    cond += condimentos(comida) * porciones(comida, ctx.hogar) * items.reduce((t, x) => t + x.fechas.length, 0);
+  return lista + cond;
 }
 
 // ---------------------------------------------------------------- fase B: gastar lo que sobra en agrado
 function mejorar(m, tope, ctx, n) {
   const exigirProteina = cumpleProteina(m, ctx, n);
+  const vetados = new Set();
+  let costo = costoMenu(m, ctx);
   for (let vuelta = 0; vuelta < 200; vuelta++) {
-    const base = puntajeMenu(m, ctx), costo = costoMenu(m, ctx);
+    const base = puntajeMenu(m);
     let mejor = null;
-    for (const tipo of ['cenas', 'desayunos']) {
-      m[tipo].forEach((actual, k) => {
-        for (const op of m.slots[tipo][k]) {
-          if (op.receta.id === actual.receta.id) continue;
-          const prueba = [...m[tipo]]; prueba[k] = op;
-          if (!valido(tipo, prueba, m.opciones)) continue;
-          const candidato = { ...m, [tipo]: prueba };
-          const ganancia = puntajeMenu(candidato, ctx) - base;
-          if (ganancia <= 0.01) continue;
-          if (exigirProteina && !cumpleProteina(candidato, ctx, n)) continue;
-          const extra = costoMenu(candidato, ctx) - costo;
-          if (costo + extra > tope) continue;
-          const razon = extra <= 0 ? Infinity : ganancia / extra; // agrado por peso
-          if (!mejor || razon > mejor.razon || (razon === mejor.razon && ganancia > mejor.ganancia))
-            mejor = { tipo, k, op, razon, ganancia };
-        }
-      });
-    }
+    cadaCambio(m, ({ comida, k, op, actual, platos }) => {
+      const clave = comida + k + op.receta.id;
+      if (vetados.has(clave)) return;
+      const extra = op.costo - actual.costo; // estimado por receta; el costo real (lista) se revisa al aplicar
+      if (costo + extra > tope) return;
+      const candidato = { ...m, platos };
+      const ganancia = puntajeMenu(candidato) - base;
+      if (ganancia <= 0.01) return;
+      if (!menuValido(platos, m.opciones)) return;
+      if (exigirProteina && !cumpleProteina(candidato, ctx, n)) return;
+      const razon = extra <= 0 ? Infinity : ganancia / extra; // agrado por peso
+      if (!mejor || razon > mejor.razon || (razon === mejor.razon && ganancia > mejor.ganancia)) mejor = { platos, razon, ganancia, clave };
+    });
     if (!mejor) break;
-    m[mejor.tipo] = [...m[mejor.tipo]]; m[mejor.tipo][mejor.k] = mejor.op;
+    const real = costoMenu({ ...m, platos: mejor.platos }, ctx);
+    if (real > tope && real > costo) { vetados.add(mejor.clave); continue; }
+    m.platos = mejor.platos; costo = real;
   }
   return m;
 }
@@ -321,11 +408,9 @@ function mejorar(m, tope, ctx, n) {
 // ---------------------------------------------------------------- lista de compras
 export function listaDeCompras(m, ctx) {
   const tot = {};
-  const sumar = (r, veces) => {
-    for (const i of gramosReceta(r, ctx, m.f ?? 1, factores(r.comida, ctx.hogar))) tot[i.nombre] = (tot[i.nombre] || 0) + i.g * veces;
-  };
-  m.cenas.forEach(c => sumar(c.receta, c.bloque.fechas.length));
-  m.desayunos.forEach(d => sumar(d.receta, 1));
+  for (const [comida, items] of Object.entries(m.platos))
+    for (const x of items)
+      for (const i of gramosReceta(x.receta, ctx, m.f ?? 1, factores(comida, ctx.hogar))) tot[i.nombre] = (tot[i.nombre] || 0) + i.g * x.fechas.length;
   return Object.entries(tot).map(([nombre, g]) => {
     const enCasa = Math.min(g, ctx.despensa[nombre] || 0);
     const comprar = g - enCasa;
@@ -362,7 +447,7 @@ export function generarSemana(ctxOriginal, lunes) {
   const prep = prepararContexto(ctxOriginal, lunes);
   const res = generarSemanaAdaptada(prep.ctx, lunes);
   // aviso de variedad real: cenas que vuelven antes de las 3 semanas ideales (por presupuesto o restricciones)
-  const pronto = (res.dias || []).filter(d => d.cocina && ctxOriginal.historial[d.cena]
+  const pronto = (res.dias || []).filter(d => d.cena && d.cocina && ctxOriginal.historial[d.cena]
     && diasEntre(ctxOriginal.historial[d.cena], new Date(d.fecha + 'T00:00:00Z')) >= AJUSTES.ventanaDura
     && diasEntre(ctxOriginal.historial[d.cena], new Date(d.fecha + 'T00:00:00Z')) < AJUSTES.ventanaIdeal);
   if (pronto.length) {
@@ -378,10 +463,11 @@ export function generarSemana(ctxOriginal, lunes) {
 function generarSemanaAdaptada(ctx, lunes) {
   const fechas = Array.from({ length: 7 }, (_, k) => new Date(lunes.getTime() + k * DIA));
   const mes = lunes.getUTCMonth() + 1;
-  const disp = c => ctx.recetas.filter(r => r.comida === c && r.meses.includes(mes)).length;
-  if (disp('cena') < 2 || disp('desayuno') < 1)
+  const disp = c => ctx.recetas.filter(r => r.comida === poolDe(c) && r.meses.includes(mes) && (c !== 'once' || !r.comidas || r.comidas.includes('once'))).length;
+  const activas = comidasActivas(ctx.hogar);
+  if (activas.some(c => disp(c) < (PRINCIPAL(c) ? 2 : 1)))
     return { modo: 'sin_recetas', costo: 0, presupuesto: ctx.presupuesto, libre: ctx.presupuesto, costoMinimo: 0, protDia: 0,
-      metaProtDia: ctx.hogar.miembros.reduce((t, x) => t + x.metaProt, 0), dias: [], lista: [],
+      metaProtDia: metaProteina(ctx), dias: [], lista: [], comidas: activas,
       avisos: ['Con estas alergias y gustos el recetario no alcanza para armar una semana. Agrega recetas propias o revisa las restricciones.'] };
   const n = fechas.length;
   const bloques = bloquesDeCena(fechas, ctx.hogar.diasCocina);
@@ -404,7 +490,7 @@ function generarSemanaAdaptada(ctx, lunes) {
   if (costoRep <= ctx.presupuesto) {
     const final = mejorar(rep, Math.max(tope, costoRep), ctx, n);
     const nombres = id => ctx.recetas.find(r => r.id === id).nombre.split(' con ')[0].toLowerCase();
-    const ids = final.cenas.map(c => c.receta.id);
+    const ids = principales(final.platos).map(c => c.receta.id);
     const dobles = [...new Set(ids.filter((id, k) => ids.indexOf(id) !== k))];
     const vuelven = [...new Set(ids)].filter(id => ctx.historial[id] && diasEntre(ctx.historial[id], fechas[0]) < AJUSTES.ventanaDura);
     if (dobles.length) avisos.push(`Para entrar en el presupuesto, esta semana se repite: ${dobles.map(nombres).join(', ')}.`);
@@ -442,8 +528,7 @@ function generarSemanaAdaptada(ctx, lunes) {
 
 function promedioProt(m, n) {
   let p = 0;
-  m.cenas.forEach(c => p += c.prot * c.bloque.fechas.length);
-  m.desayunos.forEach(d => p += d.prot);
+  for (const items of Object.values(m.platos)) for (const x of items) p += x.prot * x.fechas.length;
   return p / n;
 }
 function resultado(modo, m, ctx, fechas, extra) {
@@ -452,10 +537,16 @@ function resultado(modo, m, ctx, fechas, extra) {
     modo, costo: Math.round(costo), presupuesto: ctx.presupuesto, libre: Math.round(ctx.presupuesto - costo),
     costoMinimo: Math.round(extra.costoMin), protDia: Math.round(promedioProt(m, fechas.length)), metaProtDia: extra.metaProtDia,
     avisos: extra.avisos || [],
-    dias: fechas.map((f, k) => {
-      const cena = m.cenas.find(c => c.bloque.fechas.some(x => +x === +f));
-      return { fecha: f.toISOString().slice(0, 10), desayuno: m.desayunos[k].receta.id,
-        cena: cena.receta.id, cocina: +cena.bloque.fechas[0] === +f, sobra: +cena.bloque.fechas[0] !== +f };
+    comidas: Object.keys(m.platos), colaciones: nColaciones(ctx.hogar),
+    dias: fechas.map(f => {
+      const de = c => (m.platos[c] || []).find(x => x.fechas.some(y => +y === +f));
+      const d = { fecha: f.toISOString().slice(0, 10) };
+      for (const c of ['desayuno', 'almuerzo', 'once', 'cena']) d[c] = de(c)?.receta.id || null;
+      const cena = de('cena'), alm = de('almuerzo');
+      d.cocina = cena ? +cena.fechas[0] === +f : false; d.sobra = cena ? +cena.fechas[0] !== +f : false;
+      d.sobraAlmuerzo = alm ? +alm.fechas[0] !== +f : false;
+      d.colaciones = (m.platos.colacion || []).filter(x => +x.fechas[0] === +f).map(x => x.receta.id);
+      return d;
     }),
     lista: listaDeCompras(m, ctx), _m: m
   };
@@ -465,5 +556,8 @@ const redondear = n => Math.ceil(n / 500) * 500;
 
 // Después de usar una semana, se anota en el historial (en la app: tabla menu_items).
 export function registrarHistorial(ctx, res) {
-  for (const d of res.dias) if (!d.sobra) ctx.historial[d.cena] = new Date(d.fecha + 'T00:00:00Z');
+  for (const d of res.dias) {
+    if (d.cena && !d.sobra) ctx.historial[d.cena] = new Date(d.fecha + 'T00:00:00Z');
+    if (d.almuerzo && !d.sobraAlmuerzo) ctx.historial[d.almuerzo] = new Date(d.fecha + 'T00:00:00Z');
+  }
 }

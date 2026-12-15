@@ -2,7 +2,7 @@
 // y se guarda en la tabla menus. Lo que la persona hace durante la semana (cambiar un plato, marcar lo que comió,
 // marcar la compra) va en menus.estado.
 import { db, local } from './almacen.js';
-import { generarSemana, evaluarReceta, gramosReceta, factores, porciones, precioKg, AJUSTES, clp } from './lib/generador-menu.js';
+import { generarSemana, evaluarReceta, gramosReceta, factores, porciones, precioKg, AJUSTES, clp, POOL, comeEn } from './lib/generador-menu.js';
 import { adaptarRecetario, unirPerfiles } from './lib/adaptar-recetas.js';
 import { contextoMenu, miembros } from './perfil.js';
 import { lunesDe, hoyISO, sumarDias, utc, aFecha } from './comun.js';
@@ -54,11 +54,30 @@ export function recetarioPersonal(perfil, datos) {
   return adaptarRecetario(datos.recetas, p, datos);
 }
 
-// Calorías, proteína y costo de la porción de esta persona (las recetas están hechas para 2.250 kcal y 160 g al día).
-export function porcionDe(receta, perfil, datos, preciosManuales = {}) {
-  const yo = miembros(perfil)[0];
-  const ctx = { precios: datos.precios, preciosManuales, hogar: { canal: perfil.comida.canal, miembros: [{ ...yo, comidas: [receta.comida] }] } };
-  const e = evaluarReceta(receta, ctx);
+// Comidas del día en orden, con su nombre. La clave distingue las colaciones (colacion1, colacion2, colacion3).
+export const NOMBRE_COMIDA = { desayuno: 'Desayuno', almuerzo: 'Almuerzo', once: 'Once', cena: 'Cena', colacion: 'Colación' };
+export function comidasPlanificadas(perfil) {
+  const cs = perfil.comida.comidas?.length ? perfil.comida.comidas : ['desayuno', 'cena'];
+  const n = perfil.comida.colaciones || 0, col = k => ({ clave: 'colacion' + k, tipo: 'colacion', nombre: n > 1 ? `Colación ${k}` : 'Colación' });
+  const out = [];
+  if (cs.includes('desayuno')) out.push({ clave: 'desayuno', tipo: 'desayuno', nombre: 'Desayuno' });
+  if (n >= 1) out.push(col(1));
+  if (cs.includes('almuerzo')) out.push({ clave: 'almuerzo', tipo: 'almuerzo', nombre: 'Almuerzo' });
+  if (n >= 2) out.push(col(2));
+  if (cs.includes('once')) out.push({ clave: 'once', tipo: 'once', nombre: 'Once' });
+  if (cs.includes('cena')) out.push({ clave: 'cena', tipo: 'cena', nombre: 'Cena' });
+  if (n >= 3) out.push(col(3));
+  return out;
+}
+
+// Calorías, proteína y costo de la porción de esta persona, servida como `comida` (las recetas están hechas
+// para 2.250 kcal y 160 g al día; cada comida es una parte del día). Sin comida: la que esta persona come de ese tipo.
+export function porcionDe(receta, perfil, datos, preciosManuales = {}, comida = null) {
+  let yo = miembros(perfil)[0];
+  if (!comida) comida = Object.keys(POOL).find(c => POOL[c] === receta.comida && comeEn(yo, c)) || receta.comida;
+  if (!comeEn(yo, comida)) yo = comida === 'colacion' ? { ...yo, colaciones: 1 } : { ...yo, comidas: [comida] };
+  const ctx = { precios: datos.precios, preciosManuales, hogar: { canal: perfil.comida.canal, miembros: [yo] } };
+  const e = evaluarReceta(receta, ctx, 1, comida);
   return { kcal: Math.round(e.kcal), prot: Math.round(e.prot), costo: Math.round(e.costo / 10) * 10 };
 }
 
@@ -69,7 +88,9 @@ async function historial(lunes) {
   const h = {};
   for (const m of xs) for (const d of (m.resultado?.dias || [])) {
     const cena = m.estado?.cambios?.[d.fecha + '|cena'] || d.cena;
-    if (d.cocina && (!h[cena] || utc(d.fecha) > h[cena])) h[cena] = utc(d.fecha);
+    if (cena && d.cocina && (!h[cena] || utc(d.fecha) > h[cena])) h[cena] = utc(d.fecha);
+    const alm = m.estado?.cambios?.[d.fecha + '|almuerzo'] || d.almuerzo;
+    if (alm && !d.sobraAlmuerzo && (!h[alm] || utc(d.fecha) > h[alm])) h[alm] = utc(d.fecha);
   }
   return h;
 }
@@ -108,16 +129,27 @@ function armar(fila, perfil, datos, pr) {
   const receta = id => R[id] || original[id];
   const estado = fila.estado || { cambios: {}, comido: {}, compras: {} };
   ['cambios', 'comido', 'compras'].forEach(k => estado[k] = estado[k] || {});
-  const comeDes = perfil.comida.comidas.includes('desayuno'), comeCena = perfil.comida.comidas.includes('cena');
-  const dias = (fila.resultado.dias || []).map(d => ({
-    ...d,
-    desayuno: comeDes ? (estado.cambios[d.fecha + '|desayuno'] || d.desayuno) : null,
-    cena: comeCena ? (estado.cambios[d.fecha + '|cena'] || d.cena) : null,
-    sobra: comeCena && !estado.cambios[d.fecha + '|cena'] && d.sobra,
-    cambiada: !!(estado.cambios[d.fecha + '|cena'] || estado.cambios[d.fecha + '|desayuno'])
-  }));
+  const plan = comidasPlanificadas(perfil);
+  const dias = (fila.resultado.dias || []).map(d => {
+    const out = { ...d, platos: [] };
+    for (const c of ['desayuno', 'almuerzo', 'once', 'cena']) out[c] = null;
+    for (const c of plan) {
+      const k = c.tipo === 'colacion' ? +c.clave.slice(8) - 1 : -1;
+      const original = k >= 0 ? (d.colaciones || [])[k] : d[c.clave];
+      const id = estado.cambios[d.fecha + '|' + c.clave] || original;
+      if (!id) continue;
+      const cambiada = !!estado.cambios[d.fecha + '|' + c.clave];
+      const sobra = !cambiada && (c.clave === 'cena' ? !!d.sobra : c.clave === 'almuerzo' ? !!d.sobraAlmuerzo : false);
+      out[c.clave] = id;
+      out.platos.push({ ...c, id, sobra, cambiada });
+    }
+    out.sobra = !!out.platos.find(p => p.clave === 'cena')?.sobra;
+    out.sobraAlmuerzo = !!out.platos.find(p => p.clave === 'almuerzo')?.sobra;
+    out.cambiada = out.platos.some(p => p.cambiada);
+    return out;
+  });
   const sem = { fila, resultado: fila.resultado, estado, dias, receta, recetas, precios: pr, datos,
-    porcion: r => porcionDe(r, perfil, datos, pr.manual) };
+    porcion: (r, comida) => porcionDe(r, perfil, datos, pr.manual, comida) };
   Object.assign(sem, listaActual(sem, perfil));
   return sem;
 }
@@ -128,11 +160,11 @@ export function listaActual(sem, perfil) {
   const ctx = contextoMenu(perfil, sem.datos, lunes, { preciosManuales: sem.precios.manual });
   const f = sem.fila.decision?.tipo === 'bajar_proteina' ? sem.fila.decision.f : 1;
   const tot = {}; let porc = 0;
-  for (const d of sem.dias) for (const tipo of ['desayuno', 'cena']) {
-    if (!d[tipo]) continue;
-    const r = sem.receta(d[tipo]);
-    porc += porciones(tipo, ctx.hogar);
-    for (const i of gramosReceta(r, ctx, f, factores(tipo, ctx.hogar))) tot[i.nombre] = (tot[i.nombre] || 0) + i.g;
+  for (const d of sem.dias) for (const p of d.platos) {
+    const r = sem.receta(p.id);
+    if (!r) continue;
+    if (p.tipo !== 'colacion') porc += porciones(p.tipo, ctx.hogar);
+    for (const i of gramosReceta(r, ctx, f, factores(p.tipo, ctx.hogar))) tot[i.nombre] = (tot[i.nombre] || 0) + i.g;
   }
   const lista = Object.entries(tot).map(([nombre, g]) => {
     const enCasa = Math.min(g, ctx.despensa[nombre] || 0), comprar = g - enCasa;
@@ -151,7 +183,7 @@ export async function guardarEstado(sem) {
 
 // Cambios del perfil que obligan a rehacer el menú de la semana (desde hoy en adelante se respeta lo ya comido).
 export function firmaMenu(p) {
-  return JSON.stringify([p.metas.kcal, p.metas.prot, p.comida.canal, p.comida.adultos, p.comida.ninos, p.comida.comidas, p.comida.diasCocina,
+  return JSON.stringify([p.metas.kcal, p.metas.prot, p.comida.canal, p.comida.adultos, p.comida.ninos, p.comida.comidas, p.comida.colaciones || 0, p.comida.diasCocina,
     p.comida.equipo, p.comida.estilos, p.comida.alergias, p.comida.noMeGusta, p.comida.dietas, p.comida.presupuesto, p.comida.despensa]);
 }
 export { clp, AJUSTES };

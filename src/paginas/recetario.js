@@ -9,6 +9,10 @@ const pr = await precios(P, datos).catch(() => ({ manual: {} }));
 const MES = aFecha(hoyISO()).getMonth() + 1;
 const deTemporada = r => r.meses.includes(MES);
 const porc = {}; const por = r => porc[r.id] ??= porcionDe(r, P, datos, pr.manual);
+const cs = P.comida.comidas || [];
+const TAB = { desayuno: cs.includes('once') ? 'Desayunos y onces' : 'Desayunos', cena: cs.includes('almuerzo') ? 'Almuerzos y cenas' : 'Cenas', colacion: 'Colaciones' };
+const TIPO_TXT = { desayuno: TAB.desayuno.replace(/s( |$)/g, '$1').replace('Desayuno y once', 'Desayuno u once'), cena: TAB.cena === 'Cenas' ? 'Cena' : 'Almuerzo o cena', colacion: 'Colación' };
+document.querySelectorAll('.pestana[data-comida]').forEach(b => b.textContent = TAB[b.dataset.comida]);
 
 let estado = { comida: 'cena', filtro: 'todas', texto: '' };
 const gusto = {};
@@ -57,7 +61,7 @@ function pintarDetalle() {
   $('vista-detalle').innerHTML = `
     <div class="cabeza"><button class="volver" id="cerrar" aria-label="Volver al recetario">‹</button><span class="zona">Recetario</span></div>
     <h1>${esc(r.nombre)}</h1>
-    <p class="sub">${r.comida === 'cena' ? 'Cena' : 'Desayuno'}, ${r.minutos} minutos, ${esc(temp)}</p>
+    <p class="sub">${TIPO_TXT[r.comida]}, ${r.minutos} minutos, ${esc(temp)}</p>
     <div class="etiquetas">
       <span class="etiqueta">${esc(p.proteina)}</span><span class="etiqueta">${esc(p.tecnica)}</span><span class="etiqueta">${esc(p.base)}</span><span class="etiqueta">${esc(p.sabor)}</span>
       ${r.lote ? '<span class="etiqueta gris">Sirve para dos días</span>' : ''}${r.adaptada ? '<span class="etiqueta gris">Adaptada a lo que no comes</span>' : ''}
@@ -106,8 +110,8 @@ document.addEventListener('click', async e => {
 });
 $('buscar').addEventListener('input', e => { estado.texto = e.target.value; pintarLista(); });
 
-const nD = R.filter(r => r.comida === 'desayuno').length, nC = R.filter(r => r.comida === 'cena').length;
-$('resumen').textContent = `${R.length} recetas para ti: ${nD} desayunos y ${nC} cenas, con gramos, calorías, proteína y costo de tu porción.${excluidas.length ? ` ${excluidas.length} quedaron fuera por lo que no comes.` : ''}`;
+const nD = R.filter(r => r.comida === 'desayuno').length, nC = R.filter(r => r.comida === 'cena').length, nK = R.filter(r => r.comida === 'colacion').length;
+$('resumen').textContent = `${R.length} recetas para ti: ${nD} ${TAB.desayuno.toLowerCase()}, ${nC} ${TAB.cena.toLowerCase()} y ${nK} colaciones, con gramos, calorías, proteína y costo de tu porción.${excluidas.length ? ` ${excluidas.length} quedaron fuera por lo que no comes.` : ''}`;
 pintarFiltros(); pintarLista();
 const pedida = decodeURIComponent(location.hash.slice(1));
 if (pedida && R.some(r => r.id === pedida)) {

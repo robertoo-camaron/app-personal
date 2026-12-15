@@ -43,41 +43,43 @@ function pintarDias() {
     return `<button class="dia ${s.cocina && !s.sobra || s.cambiada ? 'cocina' : ''} ${s.fecha === hoy ? 'hoy' : ''}" aria-selected="${k === dia}" data-dia="${k}"><small>${s.fecha === hoy ? 'hoy' : DIAS_CORTO[f.getDay()]}</small><b>${f.getDate()}</b><i></i></button>`;
   }).join('');
 }
-function opciones(tipo, s) {
+const POOL = { desayuno: 'desayuno', once: 'desayuno', almuerzo: 'cena', cena: 'cena', colacion: 'colacion' };
+const platoDe = (s, clave) => s.platos.find(p => p.clave === clave);
+function opciones(clave, s) {
   const mes = aFecha(s.fecha).getMonth() + 1;
   const noMas = new Set(sem.prefs?.noMas || []);
-  const actual = sem.receta(s[tipo]);
-  const base = sem.porcion(actual).costo;
-  return sem.recetas.filter(r => r.comida === tipo && r.meses.includes(mes) && r.id !== actual.id && !noMas.has(r.id))
-    .map(r => ({ r, p: sem.porcion(r) })).sort((a, b) => a.p.costo - b.p.costo).slice(0, 12)
+  const pl = platoDe(s, clave), actual = sem.receta(pl.id);
+  const base = sem.porcion(actual, pl.tipo).costo;
+  return sem.recetas.filter(r => r.comida === POOL[pl.tipo] && r.meses.includes(mes) && r.id !== actual.id && !noMas.has(r.id))
+    .map(r => ({ r, p: sem.porcion(r, pl.tipo) })).sort((a, b) => a.p.costo - b.p.costo).slice(0, 12)
     .map(({ r, p }) => `<button data-elegir="${r.id}"><span>${esc(r.nombre)}</span><small>${p.costo - base >= 0 ? '+' : '-'}${fmt(Math.abs(p.costo - base))}</small></button>`).join('');
 }
-function tarjeta(tipo, s, k) {
-  const id = s[tipo]; if (!id) return '';
-  const r = sem.receta(id), p = sem.porcion(r);
-  const sobra = tipo === 'cena' && s.sobra;
+function tarjeta(pl, s, k) {
+  const { clave, tipo, id } = pl;
+  const r = sem.receta(id), p = sem.porcion(r, tipo);
+  const sobra = pl.sobra;
   const ayer = k > 0 ? DIAS_LARGO[aFecha(sem.dias[k - 1].fecha).getDay()] : '';
-  const sig = sem.dias[k + 1];
+  const sp = sem.dias[k + 1] && platoDe(sem.dias[k + 1], clave);
   const etiqueta = sobra ? `<span class="etiqueta">Lo que cocinaste el ${ayer}. Solo calentar</span>`
-    : (tipo === 'cena' && sig && sig.sobra && sig.cena === id ? `<span class="etiqueta">Cocina doble: alcanza para mañana</span>` : '');
+    : (sp && sp.sobra && sp.id === id ? `<span class="etiqueta">Cocina doble: alcanza para mañana</span>` : '');
   const adaptada = r.adaptada ? `<span class="etiqueta" style="color:var(--apagado)">Adaptada a lo que no comes</span>` : '';
   return `<article class="comida">
-    <div class="tipo"><span>${tipo === 'desayuno' ? 'Desayuno' : 'Cena, antes de las ' + P.comida.cenaAntes.replace(/^0/, '').replace(':00', '')}</span><span>${sobra ? '5 min' : r.minutos + ' min'}</span></div>
+    <div class="tipo"><span>${tipo === 'cena' ? 'Cena, antes de las ' + P.comida.cenaAntes.replace(/^0/, '').replace(':00', '') : pl.nombre}</span><span>${sobra ? '5 min' : r.minutos + ' min'}</span></div>
     <h2>${esc(r.nombre)}</h2>${etiqueta}${adaptada}
     <div class="datos"><span><b>${num(p.kcal)}</b> kcal</span><span><b>${p.prot} g</b> proteína</span><span><b>${fmt(p.costo)}</b> la porción</span></div>
-    <div class="acciones"><a href="recetario.html#${id}">Ver receta</a><button data-cambiar="${tipo}">${cambiando === tipo ? 'Cerrar' : 'Cambiar'}</button></div>
-    ${cambiando === tipo ? `<div class="opciones">${opciones(tipo, s)}</div>` : ''}
+    <div class="acciones"><a href="recetario.html#${id}">Ver receta</a><button data-cambiar="${clave}">${cambiando === clave ? 'Cerrar' : 'Cambiar'}</button></div>
+    ${cambiando === clave ? `<div class="opciones">${opciones(clave, s)}</div>` : ''}
   </article>`;
 }
 function pintarDia() {
   const s = sem.dias[dia]; if (!s) return;
-  const xs = ['desayuno', 'cena'].filter(t => s[t]).map(t => sem.porcion(sem.receta(s[t])));
+  const xs = s.platos.map(p => sem.porcion(sem.receta(p.id), p.tipo));
   const kcal = xs.reduce((t, x) => t + x.kcal, 0), prot = xs.reduce((t, x) => t + x.prot, 0), costo = xs.reduce((t, x) => t + x.costo, 0);
   $('totales').innerHTML = `
     <div><small>Calorías</small><p>${num(kcal)} <span>/ ${num(P.metas.kcal)}</span></p></div>
     <div><small>Proteína</small><p>${prot} <span>/ ${P.metas.prot} g</span></p></div>
     <div><small>Costo del día</small><p>${fmt(costo)}</p></div>`;
-  $('comidas').innerHTML = tarjeta('desayuno', s, dia) + tarjeta('cena', s, dia);
+  $('comidas').innerHTML = s.platos.map(p => tarjeta(p, s, dia)).join('') || '<p class="nota">No planificas comidas este día.</p>';
 }
 function pintarLista() {
   const L = sem.lista, sum = a => a.reduce((t, x) => t + precioDe(x), 0);
@@ -122,13 +124,14 @@ document.addEventListener('click', async e => {
   if (c) { cambiando = cambiando === c.dataset.cambiar ? null : c.dataset.cambiar; pintarDia(); return; }
   const el = e.target.closest('[data-elegir]');
   if (el) {
-    const s = sem.dias[dia], id = el.dataset.elegir, tipo = cambiando;
-    sem.estado.cambios[s.fecha + '|' + tipo] = id;
+    const s = sem.dias[dia], id = el.dataset.elegir, clave = cambiando;
+    const pl = platoDe(s, clave);
+    sem.estado.cambios[s.fecha + '|' + clave] = id;
     // si era el día de cocinar y mañana tocaba la sobra, mañana también cambia
-    const sig = sem.dias[dia + 1];
-    if (tipo === 'cena' && sig?.sobra && sig.cena === s.cena) sem.estado.cambios[sig.fecha + '|cena'] = id;
-    s[tipo] = id; s.cambiada = true; if (tipo === 'cena') s.sobra = false;
-    if (tipo === 'cena' && sig?.sobra && sig.cena !== id && sem.estado.cambios[sig.fecha + '|cena'] === id) { sig.cena = id; }
+    const sig = sem.dias[dia + 1], sp = sig && platoDe(sig, clave);
+    if (sp?.sobra && sp.id === pl.id) { sem.estado.cambios[sig.fecha + '|' + clave] = id; Object.assign(sp, { id, sobra: false, cambiada: true }); sig[clave] = id; }
+    Object.assign(pl, { id, sobra: false, cambiada: true });
+    s[clave] = id; s.cambiada = true; if (clave === 'cena') s.sobra = false;
     cambiando = null; todo(); await guardar(); return;
   }
   const sal = e.target.closest('[data-salida]');

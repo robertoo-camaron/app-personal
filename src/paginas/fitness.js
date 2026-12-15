@@ -1,12 +1,14 @@
 import { arrancar, guardarPerfil, $, num, fmt, coma, esc, aviso, intentar, hoyISO, horaAhora, lunesDe, sumarDias, fechaLarga, fechaCorta, rangoSemana, diaSemana, DIAS_CORTO, DIAS_LARGO, aMin, hhmm } from '../comun.js';
 import { db } from '../almacen.js';
-import { semana, guardarEstado } from '../semana.js';
+import { semana, guardarEstado, comidasPlanificadas } from '../semana.js';
 import { comidasDelDia, analizarPeso } from './fitness-calc.js';
 
 const { usuario: U, perfil: P } = await arrancar();
 const hoy = hoyISO(), lunes = lunesDe(hoy);
 const META = { kcal: P.metas.kcal, prot: P.metas.prot };
-const comidasTxt = P.comida.comidas.length === 2 ? 'en desayuno y cena' : 'en ' + P.comida.comidas.join(' y ');
+const PLAN = comidasPlanificadas(P);
+const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs[0] || '';
+const comidasTxt = 'en ' + lista([...new Set(PLAN.map(c => c.tipo === 'colacion' ? (P.comida.colaciones > 1 ? P.comida.colaciones + ' colaciones' : 'una colación') : c.nombre.toLowerCase()))]);
 $('sub').textContent = `${fechaLarga(hoy)}, ${horaAhora()}. Meta de ${num(META.kcal)} kcal y ${META.prot} g de proteína ${comidasTxt}.`;
 $('protMeta').textContent = `de ${META.prot} g`;
 $('rangoSem').textContent = rangoSemana(lunes);
@@ -50,24 +52,25 @@ let abiertaOtra = null;
 function pintarComidas() {
   const dia = sem.dias.find(d => d.fecha === hoy), sig = sem.dias.find(d => d.fecha === sumarDias(hoy, 1));
   $('comidas').innerHTML = comidas.map(c => {
-    const sobra = c.tipo === 'cena' && dia?.sobra;
-    const doble = c.tipo === 'cena' && sig?.sobra && sig.cena === dia.cena;
+    const sobra = c.sobra;
+    const sp = sig?.platos?.find(p => p.clave === c.clave);
+    const doble = (c.tipo === 'cena' || c.tipo === 'almuerzo') && sp?.sobra && sp.id === c.receta.id;
     const estado = sobra ? 'Lo que cocinaste ayer. Solo calentar' : doble ? 'Cocina doble: alcanza para mañana' : '';
-    const tipoTxt = c.tipo === 'desayuno' ? 'Desayuno' : `Cena, antes de las ${P.comida.cenaAntes.replace(/^0/, '').replace(':00', '')}`;
+    const tipoTxt = c.tipo === 'cena' ? `Cena, antes de las ${P.comida.cenaAntes.replace(/^0/, '').replace(':00', '')}` : c.etiqueta;
     return `<article class="tarjeta comida ${c.hecha ? 'hecha' : ''}">
       <div class="tipo"><span>${tipoTxt}</span><span>${c.hecha ? (c.hora ? 'Comido a las ' + c.hora : 'Comida') : (sobra ? '5 min' : c.receta.minutos + ' min')}</span></div>
       <h3>${esc(c.nombre)}</h3>
       ${!c.hecha && estado ? `<span class="estado">${estado}</span>` : ''}
       <div class="datos"><span><b>${num(c.kcal)}</b> kcal</span><span><b>${num(c.prot)} g</b> proteína</span>${c.costo ? `<span><b>${fmt(c.costo)}</b> la porción</span>` : ''}</div>
       ${c.hecha
-        ? `<div class="fila-botones"><button class="boton" data-deshacer="${c.tipo}">Desmarcar</button></div>`
-        : `<div class="fila-botones"><button class="boton lleno" data-comi="${c.tipo}">Ya la comí</button><a class="boton" href="recetario.html#${c.receta.id}">Ver receta</a></div>
-           <div class="fila-botones" style="margin-top:8px"><button class="boton" data-otra="${c.tipo}">Comí otra cosa</button></div>
-           <div class="otra ${abiertaOtra === c.tipo ? '' : 'oculto'}">
-             <label for="otraNom-${c.tipo}">Qué comiste</label><input class="campo" id="otraNom-${c.tipo}" placeholder="Completo y bebida">
-             <div class="dos"><div><label for="otraK-${c.tipo}">Calorías aprox.</label><input class="campo" id="otraK-${c.tipo}" inputmode="numeric" placeholder="900"></div>
-             <div><label for="otraP-${c.tipo}">Proteína aprox.</label><input class="campo" id="otraP-${c.tipo}" inputmode="numeric" placeholder="30"></div></div>
-             <div class="fila-botones"><button class="boton lleno" data-guardarotra="${c.tipo}">Guardar</button></div>
+        ? `<div class="fila-botones"><button class="boton" data-deshacer="${c.clave}">Desmarcar</button></div>`
+        : `<div class="fila-botones"><button class="boton lleno" data-comi="${c.clave}">Ya la comí</button><a class="boton" href="recetario.html#${c.receta.id}">Ver receta</a></div>
+           <div class="fila-botones" style="margin-top:8px"><button class="boton" data-otra="${c.clave}">Comí otra cosa</button></div>
+           <div class="otra ${abiertaOtra === c.clave ? '' : 'oculto'}">
+             <label for="otraNom-${c.clave}">Qué comiste</label><input class="campo" id="otraNom-${c.clave}" placeholder="Completo y bebida">
+             <div class="dos"><div><label for="otraK-${c.clave}">Calorías aprox.</label><input class="campo" id="otraK-${c.clave}" inputmode="numeric" placeholder="${c.tipo === 'colacion' ? 250 : 900}"></div>
+             <div><label for="otraP-${c.clave}">Proteína aprox.</label><input class="campo" id="otraP-${c.clave}" inputmode="numeric" placeholder="${c.tipo === 'colacion' ? 15 : 30}"></div></div>
+             <div class="fila-botones"><button class="boton lleno" data-guardarotra="${c.clave}">Guardar</button></div>
              <p class="nota">Si no sabes los números, deja vacío y la app usa un promedio.</p>
            </div>`}
     </article>`;
@@ -84,13 +87,16 @@ function pintarSemanaComida() {
   const pct = g => (g / maxEsc * 100).toFixed(2) + '%';
   $('semanaComida').innerHTML = dias.map(({ d, cs }) => {
     const f = d.fecha, total = tot({ cs }), pasado = f < hoy;
-    const nombres = ['desayuno', 'cena'].filter(t => P.comida.comidas.includes(t)).map(t => {
-      const c = cs.find(x => x.tipo === t);
-      if (!c) return '<span>–</span>';
-      const sobra = t === 'cena' && d.sobra && !c.otra;
-      return `<span class="${sobra ? 'sobra' : ''}">${sobra ? "Sobra: " : ""}${esc(c.nombre)}</span>`;
-    }).join('');
-    const detalle = cs.map(c => `${c.tipo === 'desayuno' ? 'Desayuno' : 'Cena'}: ${c.nombre}, ${num(c.prot)} g, ${num(c.kcal)} kcal${c.hecha ? ' (comido)' : ''}`).join('. ');
+    // con 2 comidas se ven las dos; con más, los platos de fondo y el resto en una línea
+    const muchas = cs.length > 2, fondo = muchas ? cs.filter(c => c.tipo === 'almuerzo' || c.tipo === 'cena') : cs;
+    const otras = muchas ? cs.filter(c => !fondo.includes(c)) : [];
+    const nCol = otras.filter(c => c.tipo === 'colacion').length;
+    const resto = [...otras.filter(c => c.tipo !== 'colacion').map(c => c.etiqueta.toLowerCase()), ...(nCol ? [nCol === 1 ? 'colación' : nCol + ' colaciones'] : [])];
+    const nombres = fondo.map(c => {
+      const sobra = c.sobra && !c.otra;
+      return `<span class="${sobra ? 'sobra' : ''}">${muchas ? c.etiqueta + ': ' : ''}${sobra ? 'Sobra: ' : ''}${esc(c.nombre)}</span>`;
+    }).join('') + (resto.length ? `<span>Y ${lista(resto)}</span>` : '') || '<span>–</span>';
+    const detalle = cs.map(c => `${c.etiqueta}: ${c.nombre}, ${num(c.prot)} g, ${num(c.kcal)} kcal${c.hecha ? ' (comido)' : ''}`).join('. ');
     const barras = cs.map(c => `<i class="${c.hecha ? 'comido' : 'plan'}" style="width:${pct(c.prot)}"></i>`).join('');
     const etiqueta = `${DIAS_LARGO[diaSemana(f)]} ${+f.slice(8)}. ${detalle || 'Sin comidas planificadas'}. Total ${num(total)} g de proteína.`;
     return `<a class="sc-fila ${f === hoy ? 'hoy-f' : ''} ${pasado ? 'pasado' : ''}" href="menu.html" title="${esc(etiqueta)}" aria-label="${esc(etiqueta)}">
@@ -213,8 +219,8 @@ document.addEventListener('click', async e => {
   if (ot) { abiertaOtra = abiertaOtra === ot.dataset.otra ? null : ot.dataset.otra; pintarComidas(); if (abiertaOtra) $('otraNom-' + abiertaOtra).focus(); return; }
   const go = t.closest('[data-guardarotra]');
   if (go) {
-    const k = go.dataset.guardarotra, plan = comidas.find(c => c.tipo === k);
-    const kcal = parseInt($('otraK-' + k).value, 10) || Math.round(plan.kcal * 0.9), prot = parseInt($('otraP-' + k).value, 10) || 30;
+    const k = go.dataset.guardarotra, plan = comidas.find(c => c.clave === k);
+    const kcal = parseInt($('otraK-' + k).value, 10) || Math.round(plan.kcal * 0.9), prot = parseInt($('otraP-' + k).value, 10) || Math.round(plan.prot * 0.5);
     abiertaOtra = null;
     await marcar(k, { hora: horaAhora(), otra: { nombre: $('otraNom-' + k).value.trim() || 'Otra comida', kcal, prot } }); return;
   }

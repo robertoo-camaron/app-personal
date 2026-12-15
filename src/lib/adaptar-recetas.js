@@ -99,7 +99,7 @@ export function adaptarReceta(r, perfil, data, prohibidas = etiquetasProhibidas(
       continue;
     }
     if (!choca(i.nombre)) { ing.push(i); continue; }
-    const sub = (data.sustituciones[i.nombre] || []).find(s => s.roles.includes(i.rol) && !choca(s.por) && (!s.comidas || s.comidas.includes(r.comida)));
+    const sub = (data.sustituciones[i.nombre] || []).find(s => s.roles.includes(i.rol) && !choca(s.por) && (!s.comidas || s.comidas.includes(r.comida === 'colacion' ? 'desayuno' : r.comida)));
     if (sub) {
       const pd = data.precios[i.nombre], pn = data.precios[sub.por];
       const g = Math.round(sub.modo === 'proteina' && pn.prot_100g > 0 ? i.g * pd.prot_100g / pn.prot_100g : i.g);

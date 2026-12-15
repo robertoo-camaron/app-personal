@@ -7,7 +7,7 @@ export const PERFIL_BASE = {
   cuerpo: { edad: null, estatura: null, peso: null, sexo: null, objetivo: null, actividad: 'normal' },
   metas: { kcal: null, prot: null, manual: false },
   comida: {
-    canal: 'ambos', supermercados: [], adultos: 1, ninos: 0, comidas: ['desayuno', 'cena'],
+    canal: 'ambos', supermercados: [], adultos: 1, ninos: 0, comidas: ['desayuno', 'cena'], colaciones: 0,
     diasCocina: [1, 3, 5, 0], lote: true, equipo: null, estilos: [], alergias: [], noMeGusta: [], dietas: [],
     despensa: { semana: null, items: [] }, cenaAntes: '20:00', presupuesto: null, region: 'Metropolitana'
   },
@@ -76,11 +76,12 @@ const NINO = { pesoKg: 30, metaKcal: 1400, metaProt: 40, nino: true, edad: 8 };
 
 export function miembros(p) {
   const comidas = p.comida.comidas.length ? p.comida.comidas : ['desayuno', 'cena'];
-  const yo = { nombre: p.nombre || 'Tú', pesoKg: p.cuerpo.peso || 70, metaKcal: p.metas.kcal || 2000, metaProt: p.metas.prot || 100, comidas,
+  const colaciones = p.comida.colaciones || 0;
+  const yo = { nombre: p.nombre || 'Tú', pesoKg: p.cuerpo.peso || 70, metaKcal: p.metas.kcal || 2000, metaProt: p.metas.prot || 100, comidas, colaciones,
     perfil: { alergias: p.comida.alergias, noMeGusta: p.comida.noMeGusta, dietas: p.comida.dietas } };
   const xs = [yo];
-  for (let k = 1; k < (p.comida.adultos || 1); k++) xs.push({ nombre: `Adulto ${k + 1}`, ...OTRO_ADULTO, comidas, perfil: {} });
-  for (let k = 0; k < (p.comida.ninos || 0); k++) xs.push({ nombre: `Niño ${k + 1}`, ...NINO, comidas, perfil: {} });
+  for (let k = 1; k < (p.comida.adultos || 1); k++) xs.push({ nombre: `Adulto ${k + 1}`, ...OTRO_ADULTO, comidas, colaciones, perfil: {} });
+  for (let k = 0; k < (p.comida.ninos || 0); k++) xs.push({ nombre: `Niño ${k + 1}`, ...NINO, comidas, colaciones, perfil: {} });
   return xs;
 }
 

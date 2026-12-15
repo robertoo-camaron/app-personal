@@ -80,9 +80,11 @@ const pasos = [
 
   { id: 'comidas', zona: 'fitness', nombre: 'Comida', req: true, titulo: '¿Qué comidas planificamos?', ayuda: 'Solo armamos las que marques.',
     valido: () => P.comida.comidas.length > 0,
-    html: () => `<div class="lista">${opVarios('comida.comidas', 'desayuno', 'Desayuno', 'Rápido y repetible')}${opVarios('comida.comidas', 'cena', 'Cena', 'La comida principal del día; si almuerzas en casa, sirve igual')}</div>
+    html: () => `<div class="lista">${opVarios('comida.comidas', 'desayuno', 'Desayuno', 'Rápido y repetible')}${opVarios('comida.comidas', 'almuerzo', 'Almuerzo', 'Plato de fondo, distinto a la cena del día')}${opVarios('comida.comidas', 'once', 'Once', 'Más liviana que el desayuno')}${opVarios('comida.comidas', 'cena', 'Cena', 'La comida principal del día; si almuerzas en casa, sirve igual')}</div>
+      <div class="persona" style="margin-top:14px"><div><p>Colaciones al día</p><small>Algo chico entre comidas, sin cocinar o casi</small></div>
+        <div class="paso-num"><button data-menos="comida.colaciones" aria-label="Menos colaciones">−</button><output>${P.comida.colaciones || 0}</output><button data-mas="comida.colaciones" aria-label="Más colaciones">+</button></div></div>
       <div class="campo" style="margin-top:14px"><label for="cenaAntes">Cenar antes de las</label><input id="cenaAntes" type="time" data-ruta="comida.cenaAntes" value="${P.comida.cenaAntes}" style="width:110px;font-size:20px"></div>
-      <p class="nota-campo">Almuerzo, once y colaciones llegan cuando el recetario tenga recetas para eso.</p>` },
+      <p class="nota-campo">Tu meta del día se reparte entre las comidas que marques: mientras más veces comas, más chico es cada plato. Las que no marques, se asume que las comes fuera.</p>` },
 
   { id: 'cocina', zona: 'fitness', nombre: 'Comida', req: false, titulo: '¿Qué días cocinas?', ayuda: 'Los otros días comes lo que dejaste preparado.',
     aviso: 'Sin tus días de cocina, el menú asume que cocinas todos los días.',
@@ -313,7 +315,7 @@ document.addEventListener('click', e => {
   if (n) {
     const ruta = n.dataset.mas || n.dataset.menos, d = n.hasAttribute('data-mas') ? 1 : -1;
     const min = ruta === 'comida.adultos' ? 1 : 0;
-    escribir(ruta, Math.max(min, Math.min(15, (leer(ruta) || 0) + d)));
+    escribir(ruta, Math.max(min, Math.min(ruta === 'comida.colaciones' ? 3 : 15, (leer(ruta) || 0) + d)));
     n.parentElement.querySelector('output').value = leer(ruta);
     return;
   }

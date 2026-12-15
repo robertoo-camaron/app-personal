@@ -47,7 +47,7 @@
      "g": 40,
      "medida": "5 cucharadas",
      "kcal": 144,
-     "prot": 14.0,
+     "prot": 14,
      "costo": 360,
      "canal": "súper",
      "rol": "refuerzo"
@@ -87,7 +87,7 @@
      "g": 1,
      "medida": "canela y una pizca de sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -182,7 +182,7 @@
      "g": 200,
      "medida": "1 pote grande",
      "kcal": 124,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 560,
      "canal": "súper",
      "rol": "estructural"
@@ -242,7 +242,7 @@
      "g": 1,
      "medida": "canela",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -352,7 +352,7 @@
      "g": 20,
      "medida": "3 cucharadas",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -382,7 +382,7 @@
      "g": 3,
      "medida": "unas gotas para la sartén",
      "kcal": 27,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 9,
      "canal": "súper",
      "rol": "grasa"
@@ -502,7 +502,7 @@
      "g": 80,
      "medida": "2 láminas gruesas",
      "kcal": 120,
-     "prot": 12.0,
+     "prot": 12,
      "costo": 560,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -512,7 +512,7 @@
      "g": 5,
      "medida": "1 cucharadita",
      "kcal": 44,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 15,
      "canal": "súper",
      "rol": "grasa"
@@ -532,7 +532,7 @@
      "g": 20,
      "medida": "3 cucharadas, en la leche",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -542,7 +542,7 @@
      "g": 1,
      "medida": "sal y orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -675,7 +675,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -695,7 +695,7 @@
      "g": 80,
      "medida": "2 láminas",
      "kcal": 120,
-     "prot": 12.0,
+     "prot": 12,
      "costo": 560,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -725,7 +725,7 @@
      "g": 1,
      "medida": "merkén, comino y sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -802,7 +802,7 @@
      "g": 200,
      "medida": "2 medianas",
      "kcal": 154,
-     "prot": 4.0,
+     "prot": 4,
      "costo": 220,
      "canal": "feria",
      "rol": "base"
@@ -842,7 +842,7 @@
      "g": 100,
      "medida": "3 láminas",
      "kcal": 150,
-     "prot": 15.0,
+     "prot": 15,
      "costo": 700,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -852,7 +852,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -882,7 +882,7 @@
      "g": 1,
      "medida": "sal y pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -1013,7 +1013,7 @@
      "g": 90,
      "medida": "3 rebanadas",
      "kcal": 225,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 360,
      "canal": "súper",
      "rol": "base"
@@ -1023,7 +1023,7 @@
      "g": 6,
      "medida": "1 cucharadita y media",
      "kcal": 53,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 18,
      "canal": "súper",
      "rol": "grasa"
@@ -1043,7 +1043,7 @@
      "g": 20,
      "medida": "3 cucharadas, en la leche",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -1053,7 +1053,7 @@
      "g": 1,
      "medida": "sal y nuez moscada",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -1198,7 +1198,7 @@
      "g": 20,
      "medida": "3 cucharadas, en la leche",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -1218,7 +1218,7 @@
      "g": 1,
      "medida": "sal y pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -1348,7 +1348,7 @@
      "g": 3,
      "medida": "unas gotas",
      "kcal": 27,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 9,
      "canal": "súper",
      "rol": "grasa"
@@ -1368,7 +1368,7 @@
      "g": 20,
      "medida": "3 cucharadas, en la leche",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -1388,7 +1388,7 @@
      "g": 1,
      "medida": "sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -1510,7 +1510,7 @@
      "g": 20,
      "medida": "1 cucharada",
      "kcal": 118,
-     "prot": 5.0,
+     "prot": 5,
      "costo": 160,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -1643,7 +1643,7 @@
      "g": 10,
      "medida": "1 cucharadita",
      "kcal": 30,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 80,
      "canal": "súper",
      "rol": "sabor"
@@ -1673,7 +1673,7 @@
      "g": 3,
      "medida": "unas gotas",
      "kcal": 27,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 9,
      "canal": "súper",
      "rol": "grasa"
@@ -1683,7 +1683,7 @@
      "g": 1,
      "medida": "cáscara de limón y canela",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -1770,7 +1770,7 @@
      "g": 200,
      "medida": "1 pote grande",
      "kcal": 124,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 560,
      "canal": "súper",
      "rol": "principal"
@@ -1820,7 +1820,7 @@
      "g": 10,
      "medida": "1 cucharadita",
      "kcal": 30,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 80,
      "canal": "súper",
      "rol": "sabor"
@@ -1905,7 +1905,7 @@
      "g": 150,
      "medida": "media lata, escurrido",
      "kcal": 240,
-     "prot": 33.0,
+     "prot": 33,
      "costo": 900,
      "canal": "súper",
      "rol": "principal"
@@ -1965,7 +1965,7 @@
      "g": 5,
      "medida": "1 cucharadita",
      "kcal": 44,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 15,
      "canal": "súper",
      "rol": "grasa"
@@ -1995,7 +1995,7 @@
      "g": 1,
      "medida": "sal y pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2091,7 +2091,7 @@
      "g": 90,
      "medida": "3 rebanadas",
      "kcal": 225,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 360,
      "canal": "súper",
      "rol": "base"
@@ -2141,7 +2141,7 @@
      "g": 8,
      "medida": "1 cucharadita",
      "kcal": 24,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 64,
      "canal": "súper",
      "rol": "sabor"
@@ -2151,7 +2151,7 @@
      "g": 40,
      "medida": "1 lámina",
      "kcal": 60,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 280,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -2161,7 +2161,7 @@
      "g": 1,
      "medida": "sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2243,7 +2243,7 @@
      "g": 750,
      "medida": "2 trutros enteros grandes",
      "kcal": 712,
-     "prot": 90.0,
+     "prot": 90,
      "costo": 2250,
      "canal": "súper",
      "rol": "principal"
@@ -2253,7 +2253,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -2293,7 +2293,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -2313,7 +2313,7 @@
      "g": 1,
      "medida": "sal, orégano y pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2390,7 +2390,7 @@
      "g": 500,
      "medida": "2 trutros cortos o 1 entero",
      "kcal": 475,
-     "prot": 60.0,
+     "prot": 60,
      "costo": 1500,
      "canal": "súper",
      "rol": "principal"
@@ -2400,7 +2400,7 @@
      "g": 120,
      "medida": "un trozo",
      "kcal": 144,
-     "prot": 27.0,
+     "prot": 27,
      "costo": 696,
      "canal": "súper",
      "rol": "picada"
@@ -2410,7 +2410,7 @@
      "g": 250,
      "medida": "2 medianas",
      "kcal": 192,
-     "prot": 5.0,
+     "prot": 5,
      "costo": 275,
      "canal": "feria",
      "rol": "base"
@@ -2490,7 +2490,7 @@
      "g": 5,
      "medida": "1 cucharadita",
      "kcal": 44,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 15,
      "canal": "súper",
      "rol": "grasa"
@@ -2500,7 +2500,7 @@
      "g": 1,
      "medida": "sal, comino, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2638,7 +2638,7 @@
      "g": 12,
      "medida": "1 cucharada",
      "kcal": 106,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 36,
      "canal": "súper",
      "rol": "grasa"
@@ -2658,7 +2658,7 @@
      "g": 1,
      "medida": "sal, comino, ají color",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2756,7 +2756,7 @@
      "g": 100,
      "medida": "½ pimentón rojo",
      "kcal": 31,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 250,
      "canal": "feria",
      "rol": "sabor"
@@ -2806,7 +2806,7 @@
      "g": 12,
      "medida": "1 cucharada",
      "kcal": 106,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 36,
      "canal": "súper",
      "rol": "grasa"
@@ -2826,7 +2826,7 @@
      "g": 1,
      "medida": "sal, comino, ají color, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -2906,7 +2906,7 @@
      "g": 700,
      "medida": "2 trutros enteros grandes",
      "kcal": 665,
-     "prot": 84.0,
+     "prot": 84,
      "costo": 2100,
      "canal": "súper",
      "rol": "principal"
@@ -2946,7 +2946,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -2966,7 +2966,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -2976,7 +2976,7 @@
      "g": 80,
      "medida": "unas hojas",
      "kcal": 12,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 144,
      "canal": "feria",
      "rol": "verdura"
@@ -2986,7 +2986,7 @@
      "g": 1,
      "medida": "merkén, comino y sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3078,7 +3078,7 @@
      "g": 300,
      "medida": "un trozo grande",
      "kcal": 90,
-     "prot": 3.0,
+     "prot": 3,
      "costo": 300,
      "canal": "feria",
      "rol": "base"
@@ -3088,7 +3088,7 @@
      "g": 400,
      "medida": "3 medianas",
      "kcal": 308,
-     "prot": 8.0,
+     "prot": 8,
      "costo": 440,
      "canal": "feria",
      "rol": "base"
@@ -3098,7 +3098,7 @@
      "g": 60,
      "medida": "¼ taza",
      "kcal": 21,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 66,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -3118,7 +3118,7 @@
      "g": 17,
      "medida": "1 cucharada y media",
      "kcal": 150,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 51,
      "canal": "súper",
      "rol": "grasa"
@@ -3158,7 +3158,7 @@
      "g": 1,
      "medida": "sal, pimienta, nuez moscada",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3229,7 +3229,7 @@
      "g": 500,
      "medida": "2 trutros cortos",
      "kcal": 475,
-     "prot": 60.0,
+     "prot": 60,
      "costo": 1500,
      "canal": "súper",
      "rol": "principal"
@@ -3289,7 +3289,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -3309,7 +3309,7 @@
      "g": 1,
      "medida": "sal, laurel, orégano, comino",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3385,7 +3385,7 @@
      "g": 250,
      "medida": "250 g",
      "kcal": 440,
-     "prot": 50.0,
+     "prot": 50,
      "costo": 2125,
      "canal": "súper",
      "rol": "picada"
@@ -3395,7 +3395,7 @@
      "g": 300,
      "medida": "3 medianas",
      "kcal": 231,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 330,
      "canal": "feria",
      "rol": "base"
@@ -3415,7 +3415,7 @@
      "g": 60,
      "medida": "½ taza",
      "kcal": 52,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 192,
      "canal": "feria",
      "rol": "base"
@@ -3455,7 +3455,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -3465,7 +3465,7 @@
      "g": 80,
      "medida": "unas hojas",
      "kcal": 12,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 144,
      "canal": "feria",
      "rol": "verdura"
@@ -3485,7 +3485,7 @@
      "g": 1,
      "medida": "comino, ají color, orégano, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3596,7 +3596,7 @@
      "g": 150,
      "medida": "150 g",
      "kcal": 264,
-     "prot": 30.0,
+     "prot": 30,
      "costo": 1275,
      "canal": "súper",
      "rol": "picada"
@@ -3606,7 +3606,7 @@
      "g": 200,
      "medida": "un trozo",
      "kcal": 240,
-     "prot": 45.0,
+     "prot": 45,
      "costo": 1160,
      "canal": "súper",
      "rol": "picada"
@@ -3636,7 +3636,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -3666,7 +3666,7 @@
      "g": 1,
      "medida": "comino, ají color, sal, una pizca de azúcar",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3746,7 +3746,7 @@
      "g": 300,
      "medida": "300 g",
      "kcal": 528,
-     "prot": 60.0,
+     "prot": 60,
      "costo": 2550,
      "canal": "súper",
      "rol": "picada"
@@ -3806,7 +3806,7 @@
      "g": 100,
      "medida": "½ taza",
      "kcal": 360,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 160,
      "canal": "súper",
      "rol": "base"
@@ -3816,7 +3816,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -3836,7 +3836,7 @@
      "g": 60,
      "medida": "un trozo, rallado encima",
      "kcal": 90,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 420,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -3846,7 +3846,7 @@
      "g": 1,
      "medida": "orégano, comino, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -3931,7 +3931,7 @@
      "g": 250,
      "medida": "1 bistec grueso",
      "kcal": 312,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 2875,
      "canal": "súper",
      "rol": "principal"
@@ -3951,7 +3951,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -3971,7 +3971,7 @@
      "g": 20,
      "medida": "1 cucharada y media",
      "kcal": 177,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "grasa"
@@ -4001,7 +4001,7 @@
      "g": 1,
      "medida": "sal, pimienta, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4084,7 +4084,7 @@
      "g": 250,
      "medida": "250 g",
      "kcal": 312,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 2875,
      "canal": "súper",
      "rol": "principal"
@@ -4094,7 +4094,7 @@
      "g": 250,
      "medida": "2 medianas",
      "kcal": 192,
-     "prot": 5.0,
+     "prot": 5,
      "costo": 275,
      "canal": "feria",
      "rol": "base"
@@ -4134,7 +4134,7 @@
      "g": 60,
      "medida": "½ taza",
      "kcal": 52,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 192,
      "canal": "feria",
      "rol": "base"
@@ -4174,7 +4174,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -4214,7 +4214,7 @@
      "g": 1,
      "medida": "comino, orégano, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4310,7 +4310,7 @@
      "g": 400,
      "medida": "3 grandes",
      "kcal": 308,
-     "prot": 8.0,
+     "prot": 8,
      "costo": 440,
      "canal": "feria",
      "rol": "base"
@@ -4330,7 +4330,7 @@
      "g": 20,
      "medida": "1 cucharada y media",
      "kcal": 177,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "grasa"
@@ -4370,7 +4370,7 @@
      "g": 1,
      "medida": "sal, pimienta, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4463,7 +4463,7 @@
      "g": 350,
      "medida": "3 medianas",
      "kcal": 270,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 385,
      "canal": "feria",
      "rol": "base"
@@ -4473,7 +4473,7 @@
      "g": 200,
      "medida": "un trozo",
      "kcal": 60,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 200,
      "canal": "feria",
      "rol": "base"
@@ -4523,7 +4523,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -4543,7 +4543,7 @@
      "g": 1,
      "medida": "comino, orégano, sal, laurel",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4613,7 +4613,7 @@
      "g": 220,
      "medida": "220 g",
      "kcal": 387,
-     "prot": 44.0,
+     "prot": 44,
      "costo": 1870,
      "canal": "súper",
      "rol": "picada"
@@ -4683,7 +4683,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -4693,7 +4693,7 @@
      "g": 60,
      "medida": "un trozo, rallado",
      "kcal": 90,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 420,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -4703,7 +4703,7 @@
      "g": 1,
      "medida": "orégano, sal, pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4824,7 +4824,7 @@
      "g": 100,
      "medida": "un trozo",
      "kcal": 30,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 100,
      "canal": "feria",
      "rol": "base"
@@ -4854,7 +4854,7 @@
      "g": 100,
      "medida": "3 láminas",
      "kcal": 150,
-     "prot": 15.0,
+     "prot": 15,
      "costo": 700,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -4864,7 +4864,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -4874,7 +4874,7 @@
      "g": 1,
      "medida": "comino, ají color, orégano, sal, laurel",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -4969,7 +4969,7 @@
      "g": 280,
      "medida": "un trozo grande",
      "kcal": 336,
-     "prot": 63.0,
+     "prot": 63,
      "costo": 1624,
      "canal": "súper",
      "rol": "picada"
@@ -5019,7 +5019,7 @@
      "g": 12,
      "medida": "1 cucharada",
      "kcal": 106,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 36,
      "canal": "súper",
      "rol": "grasa"
@@ -5049,7 +5049,7 @@
      "g": 1,
      "medida": "ají color, sal, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -5133,7 +5133,7 @@
      "g": 50,
      "medida": "un manojo chico, en trozos",
      "kcal": 178,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 95,
      "canal": "súper",
      "rol": "base"
@@ -5143,7 +5143,7 @@
      "g": 200,
      "medida": "200 g",
      "kcal": 352,
-     "prot": 40.0,
+     "prot": 40,
      "costo": 1700,
      "canal": "súper",
      "rol": "picada"
@@ -5183,7 +5183,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -5213,7 +5213,7 @@
      "g": 1,
      "medida": "comino, ají color, orégano, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -5359,7 +5359,7 @@
      "g": 200,
      "medida": "1 pote grande",
      "kcal": 124,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 560,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -5379,7 +5379,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -5409,7 +5409,7 @@
      "g": 1,
      "medida": "curry, comino, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -5486,7 +5486,7 @@
      "g": 100,
      "medida": "½ taza (secos)",
      "kcal": 365,
-     "prot": 19.0,
+     "prot": 19,
      "costo": 320,
      "canal": "súper",
      "rol": "principal"
@@ -5516,7 +5516,7 @@
      "g": 200,
      "medida": "2 chicas",
      "kcal": 154,
-     "prot": 4.0,
+     "prot": 4,
      "costo": 220,
      "canal": "feria",
      "rol": "base"
@@ -5566,7 +5566,7 @@
      "g": 12,
      "medida": "1 cucharada",
      "kcal": 106,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 120,
      "canal": "súper",
      "rol": "grasa"
@@ -5596,7 +5596,7 @@
      "g": 1,
      "medida": "sal, comino",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -5681,7 +5681,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -5731,7 +5731,7 @@
      "g": 20,
      "medida": "1 cucharada y media",
      "kcal": 177,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "grasa"
@@ -5781,7 +5781,7 @@
      "g": 1,
      "medida": "sal, orégano, merkén",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -5866,7 +5866,7 @@
      "g": 250,
      "medida": "una lata grande, escurrida",
      "kcal": 400,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 1500,
      "canal": "súper",
      "rol": "principal"
@@ -5936,7 +5936,7 @@
      "g": 80,
      "medida": "unas hojas",
      "kcal": 12,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 144,
      "canal": "feria",
      "rol": "verdura"
@@ -5956,7 +5956,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -5976,7 +5976,7 @@
      "g": 1,
      "medida": "sal, pimienta, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6061,7 +6061,7 @@
      "g": 150,
      "medida": "un manojo de 3,5 cm",
      "kcal": 532,
-     "prot": 18.0,
+     "prot": 18,
      "costo": 285,
      "canal": "súper",
      "rol": "base"
@@ -6091,7 +6091,7 @@
      "g": 12,
      "medida": "1 cucharada",
      "kcal": 106,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 120,
      "canal": "súper",
      "rol": "grasa"
@@ -6101,7 +6101,7 @@
      "g": 200,
      "medida": "casi 2 latas, escurrido",
      "kcal": 232,
-     "prot": 52.0,
+     "prot": 52,
      "costo": 1900,
      "canal": "súper",
      "rol": "principal"
@@ -6121,7 +6121,7 @@
      "g": 40,
      "medida": "un trozo, rallado",
      "kcal": 60,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 280,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -6131,7 +6131,7 @@
      "g": 1,
      "medida": "orégano, sal, ají color",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6215,7 +6215,7 @@
      "g": 250,
      "medida": "una lata grande, escurrida",
      "kcal": 400,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 1500,
      "canal": "súper",
      "rol": "principal"
@@ -6275,7 +6275,7 @@
      "g": 60,
      "medida": "un trozo",
      "kcal": 90,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 420,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -6295,7 +6295,7 @@
      "g": 300,
      "medida": "3 chicas",
      "kcal": 231,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 330,
      "canal": "feria",
      "rol": "base"
@@ -6305,7 +6305,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -6315,7 +6315,7 @@
      "g": 1,
      "medida": "merkén, ají color, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6475,7 +6475,7 @@
      "g": 15,
      "medida": "1 cucharada",
      "kcal": 133,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 45,
      "canal": "súper",
      "rol": "grasa"
@@ -6495,7 +6495,7 @@
      "g": 1,
      "medida": "sal, pimienta, merkén",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6576,7 +6576,7 @@
      "g": 250,
      "medida": "250 g, en tiras",
      "kcal": 312,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 2875,
      "canal": "súper",
      "rol": "principal"
@@ -6596,7 +6596,7 @@
      "g": 120,
      "medida": "1 choclo, desgranado",
      "kcal": 103,
-     "prot": 4.0,
+     "prot": 4,
      "costo": 384,
      "canal": "feria",
      "rol": "base"
@@ -6656,7 +6656,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -6666,7 +6666,7 @@
      "g": 1,
      "medida": "comino, ají color, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6738,7 +6738,7 @@
      "g": 250,
      "medida": "250 g",
      "kcal": 312,
-     "prot": 55.0,
+     "prot": 55,
      "costo": 2875,
      "canal": "súper",
      "rol": "principal"
@@ -6748,7 +6748,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -6798,7 +6798,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -6828,7 +6828,7 @@
      "g": 1,
      "medida": "orégano, comino, ají color, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -6933,7 +6933,7 @@
      "g": 80,
      "medida": "2 láminas gruesas",
      "kcal": 120,
-     "prot": 12.0,
+     "prot": 12,
      "costo": 560,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -6983,7 +6983,7 @@
      "g": 300,
      "medida": "3 chicas",
      "kcal": 231,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 330,
      "canal": "feria",
      "rol": "base"
@@ -6993,7 +6993,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -7003,7 +7003,7 @@
      "g": 1,
      "medida": "sal, nuez moscada, pimienta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -7109,7 +7109,7 @@
      "g": 450,
      "medida": "4 medianas",
      "kcal": 346,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 495,
      "canal": "feria",
      "rol": "base"
@@ -7139,7 +7139,7 @@
      "g": 17,
      "medida": "1 cucharada y media",
      "kcal": 150,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 51,
      "canal": "súper",
      "rol": "grasa"
@@ -7169,7 +7169,7 @@
      "g": 1,
      "medida": "mostaza, sal, pimienta, comino",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -7252,7 +7252,7 @@
      "g": 250,
      "medida": "250 g",
      "kcal": 440,
-     "prot": 50.0,
+     "prot": 50,
      "costo": 2125,
      "canal": "súper",
      "rol": "picada"
@@ -7262,7 +7262,7 @@
      "g": 400,
      "medida": "4 medianas",
      "kcal": 308,
-     "prot": 8.0,
+     "prot": 8,
      "costo": 440,
      "canal": "feria",
      "rol": "base"
@@ -7302,7 +7302,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -7322,7 +7322,7 @@
      "g": 1,
      "medida": "ají color, orégano, comino, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -7570,7 +7570,7 @@
      "g": 5,
      "medida": "1 cucharadita",
      "kcal": 44,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 15,
      "canal": "súper",
      "rol": "grasa"
@@ -7590,7 +7590,7 @@
      "g": 1,
      "medida": "canela y una pizca de sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -7683,7 +7683,7 @@
      "g": 500,
      "medida": "2 tazas y media",
      "kcal": 175,
-     "prot": 17.0,
+     "prot": 17,
      "costo": 550,
      "canal": "súper",
      "rol": "estructural"
@@ -7703,7 +7703,7 @@
      "g": 10,
      "medida": "1 cucharadita",
      "kcal": 30,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 80,
      "canal": "súper",
      "rol": "sabor"
@@ -7733,7 +7733,7 @@
      "g": 1,
      "medida": "canela en rama, cáscara de limón",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -7835,7 +7835,7 @@
      "g": 60,
      "medida": "2 láminas",
      "kcal": 90,
-     "prot": 9.0,
+     "prot": 9,
      "costo": 420,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -7865,7 +7865,7 @@
      "g": 5,
      "medida": "1 cucharadita",
      "kcal": 44,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 15,
      "canal": "súper",
      "rol": "grasa"
@@ -7885,7 +7885,7 @@
      "g": 20,
      "medida": "3 cucharadas, en la leche",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -7895,7 +7895,7 @@
      "g": 1,
      "medida": "sal, orégano, merkén",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8049,7 +8049,7 @@
      "g": 1,
      "medida": "sal, pimienta, orégano",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8141,7 +8141,7 @@
      "g": 450,
      "medida": "1 trutro entero grande",
      "kcal": 428,
-     "prot": 54.0,
+     "prot": 54,
      "costo": 1350,
      "canal": "súper",
      "rol": "principal"
@@ -8151,7 +8151,7 @@
      "g": 200,
      "medida": "un trozo",
      "kcal": 60,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 200,
      "canal": "feria",
      "rol": "base"
@@ -8181,7 +8181,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -8211,7 +8211,7 @@
      "g": 1,
      "medida": "ají color, comino, orégano, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8303,7 +8303,7 @@
      "g": 450,
      "medida": "1 trutro entero grande",
      "kcal": 428,
-     "prot": 54.0,
+     "prot": 54,
      "costo": 1350,
      "canal": "súper",
      "rol": "principal"
@@ -8353,7 +8353,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -8383,7 +8383,7 @@
      "g": 1,
      "medida": "comino, pimentón dulce, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8463,7 +8463,7 @@
      "g": 550,
      "medida": "1 trutro entero grande y un trutro corto",
      "kcal": 522,
-     "prot": 66.0,
+     "prot": 66,
      "costo": 1650,
      "canal": "súper",
      "rol": "principal"
@@ -8483,7 +8483,7 @@
      "g": 200,
      "medida": "un trozo",
      "kcal": 60,
-     "prot": 2.0,
+     "prot": 2,
      "costo": 200,
      "canal": "feria",
      "rol": "base"
@@ -8513,7 +8513,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -8533,7 +8533,7 @@
      "g": 1,
      "medida": "orégano, ají color, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8606,7 +8606,7 @@
      "g": 500,
      "medida": "2 trutros cortos",
      "kcal": 475,
-     "prot": 60.0,
+     "prot": 60,
      "costo": 1500,
      "canal": "súper",
      "rol": "principal"
@@ -8616,7 +8616,7 @@
      "g": 80,
      "medida": "½ taza",
      "kcal": 291,
-     "prot": 8.0,
+     "prot": 8,
      "costo": 88,
      "canal": "súper",
      "rol": "base"
@@ -8636,7 +8636,7 @@
      "g": 150,
      "medida": "1 mediana",
      "kcal": 116,
-     "prot": 3.0,
+     "prot": 3,
      "costo": 165,
      "canal": "feria",
      "rol": "base"
@@ -8646,7 +8646,7 @@
      "g": 100,
      "medida": "un trozo",
      "kcal": 30,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 100,
      "canal": "feria",
      "rol": "base"
@@ -8676,7 +8676,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -8686,7 +8686,7 @@
      "g": 40,
      "medida": "un trozo",
      "kcal": 60,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 280,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -8706,7 +8706,7 @@
      "g": 1,
      "medida": "comino, orégano, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8786,7 +8786,7 @@
      "g": 100,
      "medida": "100 g",
      "kcal": 176,
-     "prot": 20.0,
+     "prot": 20,
      "costo": 850,
      "canal": "súper",
      "rol": "picada"
@@ -8796,7 +8796,7 @@
      "g": 70,
      "medida": "¾ taza, seca",
      "kcal": 231,
-     "prot": 35.0,
+     "prot": 35,
      "costo": 350,
      "canal": "súper",
      "rol": "picada"
@@ -8806,7 +8806,7 @@
      "g": 500,
      "medida": "4 medianas",
      "kcal": 385,
-     "prot": 10.0,
+     "prot": 10,
      "costo": 550,
      "canal": "feria",
      "rol": "base"
@@ -8826,7 +8826,7 @@
      "g": 20,
      "medida": "3 cucharadas",
      "kcal": 72,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 180,
      "canal": "súper",
      "rol": "refuerzo"
@@ -8856,7 +8856,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -8866,7 +8866,7 @@
      "g": 1,
      "medida": "comino, ají color, orégano, sal, nuez moscada",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -8952,7 +8952,7 @@
      "g": 100,
      "medida": "½ taza",
      "kcal": 335,
-     "prot": 22.0,
+     "prot": 22,
      "costo": 330,
      "canal": "súper",
      "rol": "principal"
@@ -8962,7 +8962,7 @@
      "g": 80,
      "medida": "1 taza escasa, seca",
      "kcal": 264,
-     "prot": 40.0,
+     "prot": 40,
      "costo": 400,
      "canal": "súper",
      "rol": "picada"
@@ -8972,7 +8972,7 @@
      "g": 80,
      "medida": "80 g",
      "kcal": 141,
-     "prot": 16.0,
+     "prot": 16,
      "costo": 680,
      "canal": "súper",
      "rol": "picada"
@@ -9022,7 +9022,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -9042,7 +9042,7 @@
      "g": 40,
      "medida": "un trozo, rallado",
      "kcal": 60,
-     "prot": 6.0,
+     "prot": 6,
      "costo": 280,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -9052,7 +9052,7 @@
      "g": 1,
      "medida": "comino, ají color, merkén, sal",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -9148,7 +9148,7 @@
      "g": 150,
      "medida": "un manojo de 3,5 cm",
      "kcal": 532,
-     "prot": 18.0,
+     "prot": 18,
      "costo": 285,
      "canal": "súper",
      "rol": "base"
@@ -9178,7 +9178,7 @@
      "g": 10,
      "medida": "1 cucharada",
      "kcal": 38,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 35,
      "canal": "súper",
      "rol": "sabor"
@@ -9218,7 +9218,7 @@
      "g": 8,
      "medida": "2 cucharaditas",
      "kcal": 71,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 24,
      "canal": "súper",
      "rol": "grasa"
@@ -9228,7 +9228,7 @@
      "g": 1,
      "medida": "sal, pimienta, nuez moscada",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -9338,7 +9338,7 @@
      "g": 150,
      "medida": "1 mediana",
      "kcal": 116,
-     "prot": 3.0,
+     "prot": 3,
      "costo": 165,
      "canal": "feria",
      "rol": "base"
@@ -9378,7 +9378,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 100,
      "canal": "súper",
      "rol": "grasa"
@@ -9418,7 +9418,7 @@
      "g": 1,
      "medida": "sal, comino",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -9500,7 +9500,7 @@
      "g": 30,
      "medida": "⅓ taza, seca",
      "kcal": 99,
-     "prot": 15.0,
+     "prot": 15,
      "costo": 150,
      "canal": "súper",
      "rol": "acompanamiento"
@@ -9550,7 +9550,7 @@
      "g": 10,
      "medida": "2 cucharaditas",
      "kcal": 88,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 30,
      "canal": "súper",
      "rol": "grasa"
@@ -9560,7 +9560,7 @@
      "g": 150,
      "medida": "1 mediana",
      "kcal": 116,
-     "prot": 3.0,
+     "prot": 3,
      "costo": 165,
      "canal": "feria",
      "rol": "base"
@@ -9590,7 +9590,7 @@
      "g": 80,
      "medida": "unas hojas",
      "kcal": 12,
-     "prot": 1.0,
+     "prot": 1,
      "costo": 144,
      "canal": "feria",
      "rol": "verdura"
@@ -9610,7 +9610,7 @@
      "g": 1,
      "medida": "comino, ajo en polvo, sal, perejil",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -9695,7 +9695,7 @@
      "g": 240,
      "medida": "un filete grande",
      "kcal": 288,
-     "prot": 54.0,
+     "prot": 54,
      "costo": 1392,
      "canal": "súper",
      "rol": "principal"
@@ -9705,7 +9705,7 @@
      "g": 100,
      "medida": "½ taza (secos)",
      "kcal": 335,
-     "prot": 22.0,
+     "prot": 22,
      "costo": 330,
      "canal": "súper",
      "rol": "principal"
@@ -9755,7 +9755,7 @@
      "g": 15,
      "medida": "1 cucharada",
      "kcal": 133,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 45,
      "canal": "súper",
      "rol": "grasa"
@@ -9775,7 +9775,7 @@
      "g": 100,
      "medida": "½ taza",
      "kcal": 360,
-     "prot": 7.0,
+     "prot": 7,
      "costo": 160,
      "canal": "súper",
      "rol": "base"
@@ -9785,7 +9785,7 @@
      "g": 1,
      "medida": "sal, comino, ají verde si te gusta",
      "kcal": 0,
-     "prot": 0.0,
+     "prot": 0,
      "costo": 60,
      "canal": "súper",
      "rol": "condimento"
@@ -9830,12 +9830,906 @@
     "almuerzo",
     "cena"
    ]
+  },
+  {
+   "id": "col-yogur-avena",
+   "nombre": "Yogur con avena y plátano",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Sin cocción",
+    "base": "Avena",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Avena"
+   },
+   "temporada": "todo el año",
+   "minutos": 3,
+   "lote": false,
+   "kcal": 366,
+   "prot": 21,
+   "costo": 1030,
+   "ingredientes": [
+    {
+     "nombre": "yogur natural",
+     "g": 250,
+     "medida": "1 pote grande",
+     "kcal": 155,
+     "prot": 8.8,
+     "costo": 700,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "leche en polvo descremada",
+     "g": 25,
+     "medida": "3 cucharadas",
+     "kcal": 90,
+     "prot": 8.8,
+     "costo": 230,
+     "canal": "súper",
+     "rol": "refuerzo"
+    },
+    {
+     "nombre": "avena",
+     "g": 20,
+     "medida": "2 cucharadas",
+     "kcal": 76,
+     "prot": 2.6,
+     "costo": 40,
+     "canal": "súper",
+     "rol": "base"
+    },
+    {
+     "nombre": "plátano",
+     "g": 50,
+     "medida": "medio plátano",
+     "kcal": 45,
+     "prot": 0.6,
+     "costo": 70,
+     "canal": "feria",
+     "rol": "verdura"
+    }
+   ],
+   "pasos": [
+    "Revuelve la leche en polvo con el yogur hasta que no queden grumos.",
+    "Agrega la avena y el plátano en rodajas."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "gluten",
+    "lacteos"
+   ],
+   "contiene": [
+    "gluten",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "alta_proteina",
+    "economica"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-huevos-tomate",
+   "nombre": "Huevos duros con tomate, quesillo y pan integral",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Huevo",
+    "tecnica": "Olla",
+    "base": "Pan",
+    "sabor": "",
+    "grupo_proteina": "Huevo",
+    "grupo_tecnica": "Olla",
+    "grupo_base": "Pan"
+   },
+   "temporada": "todo el año",
+   "minutos": 12,
+   "lote": false,
+   "kcal": 320,
+   "prot": 23,
+   "costo": 960,
+   "ingredientes": [
+    {
+     "nombre": "huevo",
+     "g": 110,
+     "medida": "2 unidades",
+     "kcal": 157,
+     "prot": 13.9,
+     "costo": 440,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "quesillo",
+     "g": 30,
+     "medida": "1 lámina gruesa",
+     "kcal": 45,
+     "prot": 4.5,
+     "costo": 210,
+     "canal": "súper",
+     "rol": "acompanamiento"
+    },
+    {
+     "nombre": "pan integral",
+     "g": 40,
+     "medida": "1 rebanada",
+     "kcal": 100,
+     "prot": 4,
+     "costo": 160,
+     "canal": "súper",
+     "rol": "base"
+    },
+    {
+     "nombre": "tomate",
+     "g": 100,
+     "medida": "1 chico",
+     "kcal": 18,
+     "prot": 0.9,
+     "costo": 150,
+     "canal": "feria",
+     "rol": "verdura"
+    }
+   ],
+   "pasos": [
+    "Cuece los huevos 9 minutos desde que hierve el agua y pásalos a agua fría. Puedes dejar varios cocidos para la semana.",
+    "Sirve con el tomate en rodajas con sal, el quesillo y el pan."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "gluten",
+    "huevo",
+    "lacteos"
+   ],
+   "contiene": [
+    "gluten",
+    "huevo",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [
+    "cocina"
+   ],
+   "equipo_alternativo": {},
+   "estilos": [
+    "alta_proteina",
+    "economica"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-sandwich-pavo",
+   "nombre": "Sándwich de pavo y quesillo en pan integral",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Ave",
+    "tecnica": "Sin cocción",
+    "base": "Pan",
+    "sabor": "",
+    "grupo_proteina": "Ave",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Pan"
+   },
+   "temporada": "todo el año",
+   "minutos": 4,
+   "lote": false,
+   "kcal": 300,
+   "prot": 25,
+   "costo": 1210,
+   "ingredientes": [
+    {
+     "nombre": "pan integral",
+     "g": 60,
+     "medida": "2 rebanadas",
+     "kcal": 150,
+     "prot": 6,
+     "costo": 240,
+     "canal": "súper",
+     "rol": "base"
+    },
+    {
+     "nombre": "jamón de pavo",
+     "g": 60,
+     "medida": "3 láminas",
+     "kcal": 66,
+     "prot": 10.8,
+     "costo": 540,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "quesillo",
+     "g": 50,
+     "medida": "2 láminas",
+     "kcal": 75,
+     "prot": 7.5,
+     "costo": 350,
+     "canal": "súper",
+     "rol": "acompanamiento"
+    },
+    {
+     "nombre": "tomate",
+     "g": 50,
+     "medida": "unas rodajas",
+     "kcal": 9,
+     "prot": 0.5,
+     "costo": 80,
+     "canal": "feria",
+     "rol": "verdura"
+    }
+   ],
+   "pasos": [
+    "Arma el sándwich con el pavo, el quesillo y el tomate.",
+    "Si lo llevas fuera de casa, pon el tomate aparte para que el pan no se moje."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "gluten",
+    "lacteos"
+   ],
+   "contiene": [
+    "ave",
+    "gluten",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "alta_proteina"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-quesillo-frutillas",
+   "nombre": "Quesillo con frutillas, avena y miel",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Sin cocción",
+    "base": "Avena",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Avena"
+   },
+   "temporada": "primavera y verano",
+   "minutos": 4,
+   "lote": false,
+   "kcal": 315,
+   "prot": 21,
+   "costo": 1330,
+   "ingredientes": [
+    {
+     "nombre": "quesillo",
+     "g": 120,
+     "medida": "un cuarto de quesillo",
+     "kcal": 180,
+     "prot": 18,
+     "costo": 840,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "frutilla",
+     "g": 150,
+     "medida": "1 taza",
+     "kcal": 48,
+     "prot": 1.1,
+     "costo": 380,
+     "canal": "feria",
+     "rol": "verdura"
+    },
+    {
+     "nombre": "avena",
+     "g": 15,
+     "medida": "1 cucharada colmada",
+     "kcal": 57,
+     "prot": 2,
+     "costo": 30,
+     "canal": "súper",
+     "rol": "base"
+    },
+    {
+     "nombre": "miel",
+     "g": 10,
+     "medida": "1 cucharadita",
+     "kcal": 30,
+     "prot": 0,
+     "costo": 80,
+     "canal": "súper",
+     "rol": "sabor"
+    }
+   ],
+   "pasos": [
+    "Pica el quesillo en cubos y las frutillas en mitades.",
+    "Mezcla, espolvorea la avena y termina con la miel."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "temporada_texto": "de octubre a febrero",
+   "alergenos": [
+    "gluten",
+    "lacteos"
+   ],
+   "contiene": [
+    "gluten",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "alta_proteina",
+    "liviana"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-harina-tostada",
+   "nombre": "Leche con harina tostada",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Sin cocción",
+    "base": "Harina tostada",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Harina tostada"
+   },
+   "temporada": "todo el año",
+   "minutos": 2,
+   "lote": false,
+   "kcal": 310,
+   "prot": 21,
+   "costo": 630,
+   "ingredientes": [
+    {
+     "nombre": "leche descremada",
+     "g": 300,
+     "medida": "1 vaso grande",
+     "kcal": 105,
+     "prot": 10.2,
+     "costo": 330,
+     "canal": "súper",
+     "rol": "estructural"
+    },
+    {
+     "nombre": "leche en polvo descremada",
+     "g": 20,
+     "medida": "2 cucharadas",
+     "kcal": 72,
+     "prot": 7,
+     "costo": 180,
+     "canal": "súper",
+     "rol": "refuerzo"
+    },
+    {
+     "nombre": "harina tostada",
+     "g": 35,
+     "medida": "3 cucharadas",
+     "kcal": 133,
+     "prot": 3.9,
+     "costo": 120,
+     "canal": "súper",
+     "rol": "base"
+    }
+   ],
+   "pasos": [
+    "Bate la leche en polvo en la leche fría.",
+    "Agrega la harina tostada de a poco, revolviendo. Si te gusta más espesa, ponle una cucharada más."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "gluten",
+    "lacteos"
+   ],
+   "contiene": [
+    "gluten",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "economica",
+    "casera_chilena"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-manzana-mani",
+   "nombre": "Manzana con mantequilla de maní y un vaso de leche",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Sin cocción",
+    "base": "Fruta",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Fruta"
+   },
+   "temporada": "todo el año",
+   "minutos": 3,
+   "lote": false,
+   "kcal": 338,
+   "prot": 19,
+   "costo": 770,
+   "ingredientes": [
+    {
+     "nombre": "manzana",
+     "g": 150,
+     "medida": "1 mediana",
+     "kcal": 78,
+     "prot": 0.5,
+     "costo": 200,
+     "canal": "feria",
+     "rol": "verdura"
+    },
+    {
+     "nombre": "mantequilla de maní",
+     "g": 20,
+     "medida": "1 cucharada",
+     "kcal": 118,
+     "prot": 5,
+     "costo": 160,
+     "canal": "súper",
+     "rol": "acompanamiento"
+    },
+    {
+     "nombre": "leche descremada",
+     "g": 250,
+     "medida": "1 vaso",
+     "kcal": 88,
+     "prot": 8.5,
+     "costo": 280,
+     "canal": "súper",
+     "rol": "estructural"
+    },
+    {
+     "nombre": "leche en polvo descremada",
+     "g": 15,
+     "medida": "2 cucharadas",
+     "kcal": 54,
+     "prot": 5.3,
+     "costo": 140,
+     "canal": "súper",
+     "rol": "refuerzo"
+    }
+   ],
+   "pasos": [
+    "Corta la manzana en gajos y úntalos en la mantequilla de maní.",
+    "Acompaña con la leche, con la leche en polvo batida adentro."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "lacteos",
+    "mani"
+   ],
+   "contiene": [
+    "lacteos",
+    "lactosa",
+    "mani"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "economica"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-batido-cacao",
+   "nombre": "Batido de leche, plátano y cacao",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Juguera",
+    "base": "Fruta",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Juguera",
+    "grupo_base": "Fruta"
+   },
+   "temporada": "todo el año",
+   "minutos": 3,
+   "lote": false,
+   "kcal": 295,
+   "prot": 21,
+   "costo": 750,
+   "ingredientes": [
+    {
+     "nombre": "leche descremada",
+     "g": 300,
+     "medida": "1 vaso grande",
+     "kcal": 105,
+     "prot": 10.2,
+     "costo": 330,
+     "canal": "súper",
+     "rol": "estructural"
+    },
+    {
+     "nombre": "leche en polvo descremada",
+     "g": 25,
+     "medida": "3 cucharadas",
+     "kcal": 90,
+     "prot": 8.8,
+     "costo": 230,
+     "canal": "súper",
+     "rol": "refuerzo"
+    },
+    {
+     "nombre": "plátano",
+     "g": 100,
+     "medida": "1 chico",
+     "kcal": 89,
+     "prot": 1.1,
+     "costo": 130,
+     "canal": "feria",
+     "rol": "verdura"
+    },
+    {
+     "nombre": "cacao amargo",
+     "g": 5,
+     "medida": "1 cucharadita",
+     "kcal": 11,
+     "prot": 1,
+     "costo": 60,
+     "canal": "súper",
+     "rol": "sabor"
+    }
+   ],
+   "pasos": [
+    "Pon todo en la juguera y bate 30 segundos.",
+    "Con el plátano congelado queda más espeso y frío."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "lacteos"
+   ],
+   "contiene": [
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [
+    "juguera"
+   ],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "alta_proteina",
+    "economica"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-atun-marraqueta",
+   "nombre": "Media marraqueta con atún, tomate y limón",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Pescado",
+    "tecnica": "Sin cocción",
+    "base": "Pan",
+    "sabor": "",
+    "grupo_proteina": "Pescado",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Pan"
+   },
+   "temporada": "todo el año",
+   "minutos": 5,
+   "lote": false,
+   "kcal": 242,
+   "prot": 26,
+   "costo": 980,
+   "ingredientes": [
+    {
+     "nombre": "atún al agua",
+     "g": 80,
+     "medida": "1 lata chica escurrida",
+     "kcal": 93,
+     "prot": 20.8,
+     "costo": 760,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "marraqueta",
+     "g": 50,
+     "medida": "media",
+     "kcal": 135,
+     "prot": 4.3,
+     "costo": 120,
+     "canal": "súper",
+     "rol": "base"
+    },
+    {
+     "nombre": "tomate",
+     "g": 60,
+     "medida": "medio",
+     "kcal": 11,
+     "prot": 0.5,
+     "costo": 90,
+     "canal": "feria",
+     "rol": "verdura"
+    },
+    {
+     "nombre": "limón",
+     "g": 10,
+     "medida": "unas gotas",
+     "kcal": 3,
+     "prot": 0.1,
+     "costo": 20,
+     "canal": "feria",
+     "rol": "sabor"
+    }
+   ],
+   "pasos": [
+    "Escurre el atún y aliña con limón y sal.",
+    "Ponlo en la marraqueta con el tomate en rodajas."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "temporada_texto": "todo el año",
+   "alergenos": [
+    "gluten",
+    "pescado"
+   ],
+   "contiene": [
+    "atun",
+    "gluten",
+    "pescado"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "alta_proteina"
+   ],
+   "comidas": [
+    "colacion"
+   ]
+  },
+  {
+   "id": "col-yogur-durazno",
+   "nombre": "Yogur con durazno y avena",
+   "comida": "colacion",
+   "piezas": {
+    "proteina": "Lácteos",
+    "tecnica": "Sin cocción",
+    "base": "Avena",
+    "sabor": "",
+    "grupo_proteina": "Lácteos",
+    "grupo_tecnica": "Sin cocción",
+    "grupo_base": "Avena"
+   },
+   "temporada": "verano",
+   "minutos": 3,
+   "lote": false,
+   "kcal": 331,
+   "prot": 18,
+   "costo": 1010,
+   "ingredientes": [
+    {
+     "nombre": "yogur natural",
+     "g": 200,
+     "medida": "1 pote grande",
+     "kcal": 124,
+     "prot": 7,
+     "costo": 560,
+     "canal": "súper",
+     "rol": "principal"
+    },
+    {
+     "nombre": "leche en polvo descremada",
+     "g": 20,
+     "medida": "2 cucharadas",
+     "kcal": 72,
+     "prot": 7,
+     "costo": 180,
+     "canal": "súper",
+     "rol": "refuerzo"
+    },
+    {
+     "nombre": "durazno",
+     "g": 150,
+     "medida": "1 grande",
+     "kcal": 59,
+     "prot": 1.4,
+     "costo": 230,
+     "canal": "feria",
+     "rol": "verdura"
+    },
+    {
+     "nombre": "avena",
+     "g": 20,
+     "medida": "2 cucharadas",
+     "kcal": 76,
+     "prot": 2.6,
+     "costo": 40,
+     "canal": "súper",
+     "rol": "base"
+    }
+   ],
+   "pasos": [
+    "Revuelve la leche en polvo en el yogur.",
+    "Agrega el durazno picado y la avena."
+   ],
+   "variantes": [],
+   "inspiracion": null,
+   "meses": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "temporada_texto": "de diciembre a marzo",
+   "alergenos": [
+    "gluten",
+    "lacteos"
+   ],
+   "contiene": [
+    "gluten",
+    "lacteos",
+    "lactosa"
+   ],
+   "equipo": [],
+   "equipo_alternativo": {},
+   "estilos": [
+    "rapida",
+    "liviana",
+    "economica"
+   ],
+   "comidas": [
+    "colacion"
+   ]
   }
  ],
  "precios": {
   "avena": {
    "kcal_100g": 380,
-   "prot_100g": 13.0,
+   "prot_100g": 13,
    "clp_kg": 2000,
    "canal": "súper"
   },
@@ -9847,7 +10741,7 @@
   },
   "leche en polvo descremada": {
    "kcal_100g": 360,
-   "prot_100g": 35.0,
+   "prot_100g": 35,
    "clp_kg": 9000,
    "canal": "súper"
   },
@@ -9889,13 +10783,13 @@
   },
   "maní tostado": {
    "kcal_100g": 585,
-   "prot_100g": 24.0,
+   "prot_100g": 24,
    "clp_kg": 8000,
    "canal": "súper"
   },
   "mantequilla de maní": {
    "kcal_100g": 590,
-   "prot_100g": 25.0,
+   "prot_100g": 25,
    "clp_kg": 8000,
    "canal": "súper"
   },
@@ -9907,19 +10801,19 @@
   },
   "trutro entero": {
    "kcal_100g": 95,
-   "prot_100g": 12.0,
+   "prot_100g": 12,
    "clp_kg": 3000,
    "canal": "súper"
   },
   "carne molida 10%": {
    "kcal_100g": 176,
-   "prot_100g": 20.0,
+   "prot_100g": 20,
    "clp_kg": 8500,
    "canal": "súper"
   },
   "posta": {
    "kcal_100g": 125,
-   "prot_100g": 22.0,
+   "prot_100g": 22,
    "clp_kg": 11500,
    "canal": "súper"
   },
@@ -9931,79 +10825,79 @@
   },
   "pulpa de cerdo": {
    "kcal_100g": 145,
-   "prot_100g": 21.0,
+   "prot_100g": 21,
    "clp_kg": 5800,
    "canal": "súper"
   },
   "merluza": {
    "kcal_100g": 75,
-   "prot_100g": 17.0,
+   "prot_100g": 17,
    "clp_kg": 6500,
    "canal": "súper"
   },
   "jurel en lata": {
    "kcal_100g": 160,
-   "prot_100g": 22.0,
+   "prot_100g": 22,
    "clp_kg": 6000,
    "canal": "súper"
   },
   "atún al agua": {
    "kcal_100g": 116,
-   "prot_100g": 26.0,
+   "prot_100g": 26,
    "clp_kg": 9500,
    "canal": "súper"
   },
   "quesillo": {
    "kcal_100g": 150,
-   "prot_100g": 15.0,
+   "prot_100g": 15,
    "clp_kg": 7000,
    "canal": "súper"
   },
   "queso mantecoso": {
    "kcal_100g": 350,
-   "prot_100g": 24.0,
+   "prot_100g": 24,
    "clp_kg": 11000,
    "canal": "súper"
   },
   "jamón de pavo": {
    "kcal_100g": 110,
-   "prot_100g": 18.0,
+   "prot_100g": 18,
    "clp_kg": 9000,
    "canal": "súper"
   },
   "arroz": {
    "kcal_100g": 360,
-   "prot_100g": 7.0,
+   "prot_100g": 7,
    "clp_kg": 1600,
    "canal": "súper"
   },
   "tallarines": {
    "kcal_100g": 355,
-   "prot_100g": 12.0,
+   "prot_100g": 12,
    "clp_kg": 1900,
    "canal": "súper"
   },
   "lentejas": {
    "kcal_100g": 340,
-   "prot_100g": 24.0,
+   "prot_100g": 24,
    "clp_kg": 2800,
    "canal": "súper"
   },
   "porotos": {
    "kcal_100g": 335,
-   "prot_100g": 22.0,
+   "prot_100g": 22,
    "clp_kg": 3300,
    "canal": "súper"
   },
   "garbanzos": {
    "kcal_100g": 365,
-   "prot_100g": 19.0,
+   "prot_100g": 19,
    "clp_kg": 3200,
    "canal": "súper"
   },
   "porotos granados": {
    "kcal_100g": 140,
-   "prot_100g": 9.0,
+   "prot_100g": 9,
    "clp_kg": 4000,
    "canal": "feria"
   },
@@ -10015,13 +10909,13 @@
   },
   "pan integral": {
    "kcal_100g": 250,
-   "prot_100g": 10.0,
+   "prot_100g": 10,
    "clp_kg": 4000,
    "canal": "súper"
   },
   "harina": {
    "kcal_100g": 364,
-   "prot_100g": 10.0,
+   "prot_100g": 10,
    "clp_kg": 1100,
    "canal": "súper"
   },
@@ -10033,13 +10927,13 @@
   },
   "papa": {
    "kcal_100g": 77,
-   "prot_100g": 2.0,
+   "prot_100g": 2,
    "clp_kg": 1100,
    "canal": "feria"
   },
   "zapallo": {
    "kcal_100g": 30,
-   "prot_100g": 1.0,
+   "prot_100g": 1,
    "clp_kg": 1000,
    "canal": "feria"
   },
@@ -10087,7 +10981,7 @@
   },
   "pimentón": {
    "kcal_100g": 31,
-   "prot_100g": 1.0,
+   "prot_100g": 1,
    "clp_kg": 2500,
    "canal": "feria"
   },
@@ -10105,7 +10999,7 @@
   },
   "perejil": {
    "kcal_100g": 36,
-   "prot_100g": 3.0,
+   "prot_100g": 3,
    "clp_kg": 5000,
    "canal": "feria"
   },
@@ -10117,7 +11011,7 @@
   },
   "ají verde": {
    "kcal_100g": 40,
-   "prot_100g": 2.0,
+   "prot_100g": 2,
    "clp_kg": 3000,
    "canal": "feria"
   },
@@ -10171,7 +11065,7 @@
   },
   "palta": {
    "kcal_100g": 160,
-   "prot_100g": 2.0,
+   "prot_100g": 2,
    "clp_kg": 4500,
    "canal": "feria"
   },
@@ -10183,13 +11077,13 @@
   },
   "aceite": {
    "kcal_100g": 884,
-   "prot_100g": 0.0,
+   "prot_100g": 0,
    "clp_kg": 3000,
    "canal": "súper"
   },
   "aceite de oliva": {
    "kcal_100g": 884,
-   "prot_100g": 0.0,
+   "prot_100g": 0,
    "clp_kg": 10000,
    "canal": "súper"
   },
@@ -10213,25 +11107,25 @@
   },
   "soya texturizada": {
    "kcal_100g": 330,
-   "prot_100g": 50.0,
+   "prot_100g": 50,
    "clp_kg": 5000,
    "canal": "súper"
   },
   "chuchoca": {
    "kcal_100g": 360,
-   "prot_100g": 8.0,
+   "prot_100g": 8,
    "clp_kg": 3000,
    "canal": "súper"
   },
   "harina tostada": {
    "kcal_100g": 380,
-   "prot_100g": 11.0,
+   "prot_100g": 11,
    "clp_kg": 3500,
    "canal": "súper"
   },
   "condimentos": {
    "kcal_100g": 0,
-   "prot_100g": 0.0,
+   "prot_100g": 0,
    "clp_kg": 0,
    "canal": "súper"
   },
@@ -10244,7 +11138,7 @@
   },
   "leche en polvo sin lactosa": {
    "kcal_100g": 360,
-   "prot_100g": 35.0,
+   "prot_100g": 35,
    "clp_kg": 11000,
    "canal": "súper",
    "solo_reemplazo": true
@@ -10272,56 +11166,56 @@
   },
   "quesillo sin lactosa": {
    "kcal_100g": 150,
-   "prot_100g": 15.0,
+   "prot_100g": 15,
    "clp_kg": 8000,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "queso mantecoso sin lactosa": {
    "kcal_100g": 350,
-   "prot_100g": 24.0,
+   "prot_100g": 24,
    "clp_kg": 12500,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "pan sin gluten": {
    "kcal_100g": 250,
-   "prot_100g": 4.0,
+   "prot_100g": 4,
    "clp_kg": 10000,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "fideos sin gluten": {
    "kcal_100g": 360,
-   "prot_100g": 7.0,
+   "prot_100g": 7,
    "clp_kg": 5000,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "harina sin gluten": {
    "kcal_100g": 350,
-   "prot_100g": 6.0,
+   "prot_100g": 6,
    "clp_kg": 4500,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "avena sin gluten": {
    "kcal_100g": 380,
-   "prot_100g": 13.0,
+   "prot_100g": 13,
    "clp_kg": 7500,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "polenta": {
    "kcal_100g": 360,
-   "prot_100g": 8.0,
+   "prot_100g": 8,
    "clp_kg": 2800,
    "canal": "súper",
    "solo_reemplazo": true
   },
   "semillas de maravilla": {
    "kcal_100g": 585,
-   "prot_100g": 21.0,
+   "prot_100g": 21,
    "clp_kg": 9000,
    "canal": "súper",
    "solo_reemplazo": true
